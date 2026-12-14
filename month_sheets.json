@@ -1,9 +1,13 @@
 {
- "updated": "2026-11-16T05:49:30",
+ "updated": "2026-12-14T05:58:32",
  "months": {
   "2026-11": {
    "reg": "11vyOmTzhI8i249EI9ldRYzyWOURoGUKHO_99ubpc2io",
    "incentive": "1VFi1VuqeO5YYiv6MH20aIZHpOBzH4C_WL36Jrz1vQes"
+  },
+  "2026-12": {
+   "reg": "1Ksc6_Hh0thOf1jOlbsbGNYZwtMOQDeJbLPI95GfODeI",
+   "incentive": "12rk2LyCgy9LHkGEkcAWV-7kQMPHueUZzNjoSVKgzubs"
   }
  }
 }
