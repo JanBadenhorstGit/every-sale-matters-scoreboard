@@ -1,5 +1,5 @@
 {
-"generated_at": "2026-11-16T05:50:14.000Z",
+"generated_at": "2026-12-15T05:58:21.000Z",
 "source": "PPC = Google Ads API campaign report (cost_micros/1e6, ZAR). Facebook = Meta Marketing API account-level amount_spent (ZAR). Matric College Facebook spend not available yet.",
 "accounts": {
 "PPC": {
@@ -673,6 +673,66 @@
 "clicks": 1861,
 "conv": 243
 }
+},
+"2026-12-01": {
+"Facebook": {
+"cost": 1495
+}
+},
+"2026-12-02": {
+"Facebook": {
+"cost": 1911
+}
+},
+"2026-12-03": {
+"Facebook": {
+"cost": 1709
+}
+},
+"2026-12-04": {
+"Facebook": {
+"cost": 966
+}
+},
+"2026-12-06": {
+"Facebook": {
+"cost": 1276
+}
+},
+"2026-12-07": {
+"Facebook": {
+"cost": 1953
+}
+},
+"2026-12-08": {
+"Facebook": {
+"cost": 1814
+}
+},
+"2026-12-09": {
+"Facebook": {
+"cost": 2898
+}
+},
+"2026-12-10": {
+"Facebook": {
+"cost": 3152
+}
+},
+"2026-12-11": {
+"Facebook": {
+"cost": 2163
+}
+},
+"2026-12-13": {
+"Facebook": {
+"cost": 2318
+}
+},
+"2026-12-14": {
+"Facebook": {
+"cost": 3494
+}
 }
 },
 "Matric College": {
@@ -1330,6 +1390,66 @@
 "cost": 3960,
 "clicks": 1572,
 "conv": 330
+}
+},
+"2026-12-01": {
+"Facebook": {
+"cost": 1497
+}
+},
+"2026-12-02": {
+"Facebook": {
+"cost": 1828
+}
+},
+"2026-12-03": {
+"Facebook": {
+"cost": 1718
+}
+},
+"2026-12-04": {
+"Facebook": {
+"cost": 937
+}
+},
+"2026-12-06": {
+"Facebook": {
+"cost": 1235
+}
+},
+"2026-12-07": {
+"Facebook": {
+"cost": 1936
+}
+},
+"2026-12-08": {
+"Facebook": {
+"cost": 1788
+}
+},
+"2026-12-09": {
+"Facebook": {
+"cost": 1775
+}
+},
+"2026-12-10": {
+"Facebook": {
+"cost": 1590
+}
+},
+"2026-12-11": {
+"Facebook": {
+"cost": 1052
+}
+},
+"2026-12-13": {
+"Facebook": {
+"cost": 1263
+}
+},
+"2026-12-14": {
+"Facebook": {
+"cost": 2529
 }
 }
 },
@@ -1991,6 +2111,66 @@
 "cost": 684,
 "clicks": 218,
 "conv": 33
+}
+},
+"2026-12-01": {
+"Facebook": {
+"cost": 977
+}
+},
+"2026-12-02": {
+"Facebook": {
+"cost": 1717
+}
+},
+"2026-12-03": {
+"Facebook": {
+"cost": 1879
+}
+},
+"2026-12-04": {
+"Facebook": {
+"cost": 1027
+}
+},
+"2026-12-06": {
+"Facebook": {
+"cost": 1317
+}
+},
+"2026-12-07": {
+"Facebook": {
+"cost": 2023
+}
+},
+"2026-12-08": {
+"Facebook": {
+"cost": 1910
+}
+},
+"2026-12-09": {
+"Facebook": {
+"cost": 2512
+}
+},
+"2026-12-10": {
+"Facebook": {
+"cost": 2796
+}
+},
+"2026-12-11": {
+"Facebook": {
+"cost": 1708
+}
+},
+"2026-12-13": {
+"Facebook": {
+"cost": 1975
+}
+},
+"2026-12-14": {
+"Facebook": {
+"cost": 2626
 }
 }
 }
@@ -2712,9 +2892,9 @@
 }
 },
 "Facebook": {
-"cost": 26637,
-"impressions": 1905212,
-"clicks": 42132
+"cost": 35871,
+"impressions": 2496778,
+"clicks": 59751
 }
 },
 "Matric College": {
@@ -2769,9 +2949,9 @@
 }
 },
 "Facebook": {
-"cost": 16889,
-"impressions": 1414486,
-"clicks": 33652
+"cost": 21006,
+"impressions": 1710333,
+"clicks": 43423
 }
 },
 "Bellview Inst.": {
@@ -2840,9 +3020,32 @@
 }
 },
 "Facebook": {
-"cost": 24177,
-"impressions": 1116047,
-"clicks": 26834
+"cost": 30841,
+"impressions": 1402041,
+"clicks": 36494
+}
+}
+},
+"2026-12": {
+"Skills Academy": {
+"Facebook": {
+"cost": 25727,
+"impressions": 2034597,
+"clicks": 49745
+}
+},
+"Bellview Inst.": {
+"Facebook": {
+"cost": 22931,
+"impressions": 1089280,
+"clicks": 30670
+}
+},
+"Matric College": {
+"Facebook": {
+"cost": 19457,
+"impressions": 1662592,
+"clicks": 43790
 }
 }
 }
