@@ -1,5 +1,5 @@
 {
-"generated_at": "2026-12-15T05:58:21.000Z",
+"generated_at": "2026-12-16T05:58:31.000Z",
 "source": "PPC = Google Ads API campaign report (cost_micros/1e6, ZAR). Facebook = Meta Marketing API account-level amount_spent (ZAR). Matric College Facebook spend not available yet.",
 "accounts": {
 "PPC": {
@@ -731,7 +731,12 @@
 },
 "2026-12-14": {
 "Facebook": {
-"cost": 3494
+"cost": 3510
+}
+},
+"2026-12-15": {
+"Facebook": {
+"cost": 3460
 }
 }
 },
@@ -1449,7 +1454,12 @@
 },
 "2026-12-14": {
 "Facebook": {
-"cost": 2529
+"cost": 2563
+}
+},
+"2026-12-15": {
+"Facebook": {
+"cost": 2826
 }
 }
 },
@@ -2165,12 +2175,17 @@
 },
 "2026-12-13": {
 "Facebook": {
-"cost": 1975
+"cost": 1977
 }
 },
 "2026-12-14": {
 "Facebook": {
-"cost": 2626
+"cost": 2667
+}
+},
+"2026-12-15": {
+"Facebook": {
+"cost": 2820
 }
 }
 }
@@ -3029,23 +3044,23 @@
 "2026-12": {
 "Skills Academy": {
 "Facebook": {
-"cost": 25727,
-"impressions": 2034597,
-"clicks": 49745
+"cost": 29106,
+"impressions": 2252419,
+"clicks": 54966
 }
 },
 "Bellview Inst.": {
 "Facebook": {
-"cost": 22931,
-"impressions": 1089280,
-"clicks": 30670
+"cost": 25789,
+"impressions": 1206898,
+"clicks": 33975
 }
 },
 "Matric College": {
 "Facebook": {
-"cost": 19457,
-"impressions": 1662592,
-"clicks": 43790
+"cost": 22411,
+"impressions": 1881425,
+"clicks": 49365
 }
 }
 }
