@@ -1,9 +1,9 @@
 {
- "generated_at": "2026-12-23T19:52:48",
- "latest_day": "2026-12-23",
+ "generated_at": "2026-12-24T13:39:29",
+ "latest_day": "2026-12-24",
  "month": "2026-12",
  "config_stale": false,
- "month_recorded_days": 16,
+ "month_recorded_days": 17,
  "aug_recorded_days": 20,
  "people": [
   {
@@ -11,7 +11,7 @@
    "college": "Bellview Inst.",
    "aug_per_day": 2.45,
    "today": 0,
-   "yesterday": 6,
+   "yesterday": 0,
    "week": 6,
    "month": 48,
    "best_day": 8,
@@ -33,7 +33,7 @@
    "college": "Bellview Inst.",
    "aug_per_day": 1.6,
    "today": 0,
-   "yesterday": 4,
+   "yesterday": 0,
    "week": 5,
    "month": 35,
    "best_day": 6,
@@ -55,7 +55,7 @@
    "college": "Skills Academy",
    "aug_per_day": 2.6,
    "today": 0,
-   "yesterday": 2,
+   "yesterday": 0,
    "week": 2,
    "month": 27,
    "best_day": 19,
@@ -121,7 +121,7 @@
    "college": "Skills Academy",
    "aug_per_day": 1.65,
    "today": 0,
-   "yesterday": 1,
+   "yesterday": 0,
    "week": 2,
    "month": 15,
    "best_day": 4,
@@ -143,7 +143,7 @@
    "college": "Skills Academy",
    "aug_per_day": 3.9,
    "today": 0,
-   "yesterday": 2,
+   "yesterday": 0,
    "week": 2,
    "month": 30,
    "best_day": 10,
@@ -187,7 +187,7 @@
    "college": "Skills Academy",
    "aug_per_day": 6.5,
    "today": 0,
-   "yesterday": 5,
+   "yesterday": 0,
    "week": 10,
    "month": 79,
    "best_day": 14,
@@ -253,7 +253,7 @@
    "college": "Skills Academy",
    "aug_per_day": 8.35,
    "today": 0,
-   "yesterday": 5,
+   "yesterday": 0,
    "week": 12,
    "month": 87,
    "best_day": 13,
@@ -319,7 +319,7 @@
    "college": "Skills Academy",
    "aug_per_day": 4.95,
    "today": 0,
-   "yesterday": 6,
+   "yesterday": 0,
    "week": 11,
    "month": 50,
    "best_day": 9,
@@ -341,7 +341,7 @@
    "college": "Bellview Inst.",
    "aug_per_day": 3.45,
    "today": 0,
-   "yesterday": 1,
+   "yesterday": 0,
    "week": 1,
    "month": 3,
    "best_day": 5,
@@ -363,7 +363,7 @@
    "college": "Skills Academy",
    "aug_per_day": 8.15,
    "today": 0,
-   "yesterday": 4,
+   "yesterday": 0,
    "week": 5,
    "month": 31,
    "best_day": 15,
@@ -407,7 +407,7 @@
    "college": "Matric College",
    "aug_per_day": 6.2,
    "today": 0,
-   "yesterday": 6,
+   "yesterday": 0,
    "week": 11,
    "month": 46,
    "best_day": 10,
@@ -429,7 +429,7 @@
    "college": "Matric College",
    "aug_per_day": 5.3,
    "today": 0,
-   "yesterday": 5,
+   "yesterday": 0,
    "week": 12,
    "month": 59,
    "best_day": 10,
@@ -495,7 +495,7 @@
    "college": "Bellview Inst.",
    "aug_per_day": 5.2,
    "today": 0,
-   "yesterday": 1,
+   "yesterday": 0,
    "week": 1,
    "month": 65,
    "best_day": 12,
@@ -517,7 +517,7 @@
    "college": "Skills Academy",
    "aug_per_day": 6.05,
    "today": 0,
-   "yesterday": 7,
+   "yesterday": 0,
    "week": 12,
    "month": 90,
    "best_day": 12,
@@ -539,7 +539,7 @@
    "college": "Skills Academy",
    "aug_per_day": 5.05,
    "today": 0,
-   "yesterday": 1,
+   "yesterday": 0,
    "week": 1,
    "month": 30,
    "best_day": 13,
@@ -583,7 +583,7 @@
    "college": "Matric College",
    "aug_per_day": 8.15,
    "today": 0,
-   "yesterday": 5,
+   "yesterday": 0,
    "week": 12,
    "month": 69,
    "best_day": 13,
@@ -605,7 +605,7 @@
    "college": "Bellview Inst.",
    "aug_per_day": 3.65,
    "today": 0,
-   "yesterday": 1,
+   "yesterday": 0,
    "week": 8,
    "month": 26,
    "best_day": 8,
@@ -627,7 +627,7 @@
    "college": "Matric College",
    "aug_per_day": 2.95,
    "today": 0,
-   "yesterday": 4,
+   "yesterday": 0,
    "week": 7,
    "month": 36,
    "best_day": 7,
@@ -649,7 +649,7 @@
    "college": "Skills Academy",
    "aug_per_day": 8.2,
    "today": 0,
-   "yesterday": 10,
+   "yesterday": 0,
    "week": 18,
    "month": 116,
    "best_day": 16,
@@ -715,7 +715,7 @@
    "college": "Skills Academy",
    "aug_per_day": 3.45,
    "today": 0,
-   "yesterday": 5,
+   "yesterday": 0,
    "week": 12,
    "month": 47,
    "best_day": 10,
@@ -1156,46 +1156,47 @@
  "colleges": {
   "Bellview Inst.": {
    "now": 282,
-   "expected": 637.6,
+   "expected": 677.45,
    "aug_per_day": 39.85,
-   "pct": 44.22835633626098
+   "pct": 41.62668831648092
   },
   "Skills Academy": {
    "now": 674,
-   "expected": 1210.3999999999999,
+   "expected": 1286.05,
    "aug_per_day": 75.64999999999999,
-   "pct": 55.68407138136154
+   "pct": 52.40853777069321
   },
   "Matric College": {
    "now": 266,
-   "expected": 653.6000000000001,
+   "expected": 694.4499999999998,
    "aug_per_day": 40.85000000000001,
-   "pct": 40.69767441860464
+   "pct": 38.30369357045144
   }
  },
  "periods": {
   "today": {
    "recorded_days": 1,
    "days": [
-    "2026-12-23"
+    "2026-12-24"
    ]
   },
   "yesterday": {
    "recorded_days": 1,
    "days": [
-    "2026-12-22"
-   ]
-  },
-  "week": {
-   "recorded_days": 3,
-   "days": [
-    "2026-12-21",
-    "2026-12-22",
     "2026-12-23"
    ]
   },
+  "week": {
+   "recorded_days": 4,
+   "days": [
+    "2026-12-21",
+    "2026-12-22",
+    "2026-12-23",
+    "2026-12-24"
+   ]
+  },
   "month": {
-   "recorded_days": 16,
+   "recorded_days": 17,
    "days": [
     "2026-12-01",
     "2026-12-02",
@@ -1212,7 +1213,8 @@
     "2026-12-18",
     "2026-12-21",
     "2026-12-22",
-    "2026-12-23"
+    "2026-12-23",
+    "2026-12-24"
    ]
   }
  }
