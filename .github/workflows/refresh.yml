@@ -25,6 +25,9 @@ jobs:
       - name: Recompute scoreboard data from the team Google Sheets (v1 + v2 sales)
         run: python v2/pipeline_sales.py
 
+      - name: Stop if personal details slipped into the data
+        run: python v2/privacy_check.py
+
       - name: Publish updated data
         run: |
           git config user.name "scoreboard-bot"
