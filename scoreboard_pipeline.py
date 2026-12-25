@@ -155,10 +155,70 @@ def g(row, i):
     return row[i] if i < len(row) and row[i] is not None else ""
 
 
+# ---- sheet layout -------------------------------------------------------------------------------
+# The Registration Spreadsheet's columns move: December 2026 dropped "EFT Front Money" and "0 EFT" and replaced
+# the "D/O" X-column with "Payment Structure". Every reader therefore goes through sale_rows(), which finds the
+# columns by heading and hands back rows in ONE fixed layout (the original one, below), whatever the sheet looks like.
+LAYOUT = ["registrar", "calculator", "crm id", "id number", "student name", "acc. phone no.", "guarantor number", "course",
+          "eft front money", "0 eft", "paid", "d/o", "comments", "1st pay date", "1st payment", "2nd pay date", "2nd payment", "pargo"]
+STRUCTURE = "payment structure"
+_BOOK_LAYOUT = {}  # id(workbook) -> column map of the last tab with readable headings
+
+
+def is_debit_order(v):
+    """'X' (old layout) or a Payment Structure naming a debit order ('D/O', 'Front Money(D/O)')."""
+    t = str(v or "").strip().upper()
+    return t == "X" or "D/O" in t
+
+
+def column_map(header):
+    """{layout position: sheet position}, or None when the header row is blank or unreadable."""
+    names = [re.sub(r"\s+", " ", str(h or "")).strip().lower() for h in header]
+    known = {}
+    for i, h in enumerate(LAYOUT):
+        if h in names:
+            known[i] = names.index(h)
+    if STRUCTURE in names:
+        known[11] = names.index(STRUCTURE)
+    if len(known) < 8 or 12 not in known or 11 not in known:
+        return None
+    used = set(known.values())
+    out = dict(known)
+    for i in range(len(LAYOUT)):  # a heading typed over by accident: take the free column next to its neighbour
+        if i not in out and i not in (8, 9):
+            left = max((k for k in known if k < i), default=None)
+            pos = i if left is None else known[left] + (i - left)
+            if pos not in used:
+                out[i] = pos
+    return out
+
+
+def sale_rows(ws):
+    """Data rows of a daily tab in LAYOUT order. The debit-order column always reads 'X' or ''."""
+    rows = ws.iter_rows(values_only=True)
+    header = next(rows, None) or ()
+    cmap = column_map(header)
+    book = id(ws.parent)
+    if cmap:
+        _BOOK_LAYOUT[book] = cmap
+    else:
+        cmap = _BOOK_LAYOUT.get(book) or {i: i for i in range(len(LAYOUT))}
+    for r in rows:
+        out = [r[cmap[i]] if i in cmap and cmap[i] < len(r) else None for i in range(len(LAYOUT))]
+        out[11] = "X" if is_debit_order(out[11]) else ""
+        yield out
+
+
+def drop_empty_days(days):
+    """A tab with no registrations at all is a closed or not-yet-captured day, not a day of zero sales."""
+    kept = {d: v for d, v in days.items() if v["reg"]}
+    return kept or days
+
+
 def count_daily_tab(ws):
     """Return {registrar_norm: count} of qualifying registrations in one daily tab."""
     counts = {}
-    for r in ws.iter_rows(min_row=2, values_only=True):
+    for r in sale_rows(ws):
         registrar = str(g(r, 0)).strip()
         if not registrar or registrar.startswith("="):
             continue
@@ -177,7 +237,7 @@ def count_daily_tab(ws):
 def count_daily_debit_orders(ws):
     """{registrar_norm: count} of qualifying D/O ('X' in col L) rows."""
     counts = {}
-    for r in ws.iter_rows(min_row=2, values_only=True):
+    for r in sale_rows(ws):
         registrar = str(g(r, 0)).strip()
         if not registrar or registrar.startswith("="):
             continue
@@ -195,15 +255,18 @@ def count_daily_debit_orders(ws):
 
 
 def count_incentive_do(ws):
-    """Incentive-sheet daily tabs have a different layout: A=Registrar, E=D/O, F=Comments."""
+    """Incentive-sheet daily tabs have their own layout; the debit-order and comments columns are found by heading."""
     counts = {}
-    for r in ws.iter_rows(min_row=2, values_only=True):
+    rows = ws.iter_rows(values_only=True)
+    names = [str(h or "").strip().lower() for h in (next(rows, None) or ())]
+    c_do = names.index(STRUCTURE) if STRUCTURE in names else names.index("d/o") if "d/o" in names else 4
+    c_status = names.index("comments") if "comments" in names else 5
+    for r in rows:
         registrar = str(g(r, 0)).strip()
         if not registrar or registrar.startswith("="):
             continue
-        do = str(g(r, 4)).strip().upper()
-        status = str(g(r, 5)).strip().lower()
-        if do != "X" or status == "cancelled":
+        status = str(g(r, c_status)).strip().lower()
+        if not is_debit_order(g(r, c_do)) or status == "cancelled":
             continue
         key = norm(registrar)
         counts[key] = counts.get(key, 0) + 1
@@ -289,8 +352,8 @@ def main():
     roster_keys = {norm(p["name"]) for p in roster}
 
     # ---- daily data ----
-    prev_days = load_daily_book(files["previous"]) if "previous" in files else {}   # previous month
-    curr_days = load_daily_book(files["current"])    # current month
+    prev_days = drop_empty_days(load_daily_book(files["previous"])) if "previous" in files else {}   # previous month
+    curr_days = drop_empty_days(load_daily_book(files["current"]))    # current month
     inc_days = load_daily_book(files["incentive"], do_counter=count_incentive_do, data_only=True)  # incentive sheet's own daily tabs
 
     all_days = {}

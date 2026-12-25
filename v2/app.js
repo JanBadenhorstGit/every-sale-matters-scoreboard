@@ -358,6 +358,7 @@
   function cashForecast(C) {
     if (!C || !C.goalMonths.length) return null;
     const gm = C.goalMonths[C.goalMonths.length - 1]; const g = C.raw.goals[gm];
+    if (gm < CYCLE) return null;  // no goal tab for the running cycle: a finished cycle is not a forecast
     const withActual = g.filter(r => r.actual_cum != null && !r.partial); const last = withActual[withActual.length - 1];
     if (!last) return null;
     const nextOf = m => { const y = +m.slice(0, 4), mo = +m.slice(5, 7); return mo === 12 ? `${y + 1}-01` : `${y}-${String(mo + 1).padStart(2, '0')}`; };
@@ -450,7 +451,7 @@
     }
     if (S.ads && S.leads) {
       const sg = marketingSignals(D, S.leads, S.ads);
-      for (const s of sg.spend) { if (s.zeroDay) add('Marketing', 'bad', `${s.college}: no Google Ads spend on ${dDow(s.zeroDay)} ${dShort(s.zeroDay)} (normally ${randK(s.mean)} a day)`, 'marketing'); else if (s.flag) add('Marketing', Math.abs(s.chg) > 50 ? 'bad' : 'warn', `${s.college} Google Ads spend ${s.chg > 0 ? 'up' : 'down'} ${Math.round(Math.abs(s.chg))}% week on week (${randK(s.cur)} vs ${randK(s.prev)})`, 'marketing'); }
+      for (const s of sg.spend) { if (s.stoppedSince) add('Marketing', 'bad', `${s.college}: no Google Ads spend since ${dShort(s.stoppedSince)}`, 'marketing'); else if (s.zeroDay) add('Marketing', 'bad', `${s.college}: no Google Ads spend on ${dDow(s.zeroDay)} ${dShort(s.zeroDay)} (normally ${randK(s.mean)} a day)`, 'marketing'); else if (s.flag) add('Marketing', Math.abs(s.chg) > 50 ? 'bad' : 'warn', `${s.college} Google Ads spend ${s.chg > 0 ? 'up' : 'down'} ${Math.round(Math.abs(s.chg))}% week on week (${randK(s.cur)} vs ${randK(s.prev)})`, 'marketing'); }
       for (const f of sg.facebook) if (f.flag) add('Marketing', Math.abs(f.chg) > 50 ? 'bad' : 'warn', `${f.college} Facebook spend pace ${f.chg > 0 ? 'up' : 'down'} ${Math.round(Math.abs(f.chg))}% on last month (${randK(f.pace)} vs ${randK(f.ppace)} a day)`, 'marketing');
       for (const x of sg.anomalies) add('Marketing', x.ratio < 0.6 ? 'bad' : 'warn', `${x.college}: ${n0(x.n)} enquiries on ${dDow(x.date)} ${dShort(x.date)} vs ${n0(Math.round(x.mean))} normal; ${x.cause}`, 'marketing');
     }
@@ -644,13 +645,6 @@
     for (const [fam, v] of Object.entries(cm)) if (v.n >= 10 && v.do / v.n < 0.7 && (v.inst_n ? v.inst_sum / v.inst_n : 0) < 20000) add('sales', (v.n - v.do) * (v.inst_n ? v.inst_sum / v.inst_n : avg) * HORIZON * 0.5, `${fam}: ${v.n - v.do} of ${v.n} sales have no debit order`, 'half the value of the missing mandates');
     if (S.leads) {
       const L = S.leads; const mm = L.monthly[D.month] || {};
-      for (const [col, chs] of Object.entries(mm)) {
-        const tot = Object.values(chs).reduce((o, v) => ({ leads: o.leads + v.leads, reg: o.reg + v.registered, inst: o.inst + v.inst_sum, n: o.n + v.inst_n }), { leads: 0, reg: 0, inst: 0, n: 0 });
-        const sp = (L.speed.by_college || {})[col]; if (!sp || !tot.leads) continue;
-        const conv = tot.reg / tot.leads; const val = (tot.n ? tot.inst / tot.n : avg) * HORIZON;
-        if (sp.within_24h_pct != null && sp.within_24h_pct < 60) add('sales', (1 - sp.within_24h_pct / 100) * tot.leads * conv * val * 0.2, `${col}: only ${sp.within_24h_pct}% of leads reach a registrar within 24 h (median ${hrs(sp.median_min)})`, 'a fifth of the value of slow leads');
-        if (sp.never_allocated_pct != null && sp.never_allocated_pct >= 10) add('sales', (sp.never_allocated_pct / 100) * tot.leads * conv * val * 0.5, `${col}: ${sp.never_allocated_pct}% of leads older than 3 days have no registrar`, 'half the value at the college conversion rate');
-      }
       const AM = S.ads && S.ads.monthly ? S.ads.monthly[D.month] : null;
       if (AM) for (const [col, chs] of Object.entries(mm)) for (const [ch, v] of Object.entries(chs)) {
         const a = (AM[col] || {})[ch]; if (!a || a.cost < 5000 || !v.registered) continue;
@@ -816,7 +810,7 @@
     const bankMonth = C && C.bankMonths.length ? C.bankMonths[C.bankMonths.length - 1] : null;
     const cycBank = C && bankMonth ? C.cycleBank(CYCLE) : null;
     let bankColl = null, bankSales = null;
-    if (cycBank) { bankColl = 0; bankSales = 0; for (const o of Object.values(cycBank)) { bankColl += o.collections; bankSales += o.sales; } }
+    if (cycBank && bankMonth >= CYCLE) { bankColl = 0; bankSales = 0; for (const o of Object.values(cycBank)) { bankColl += o.collections; bankSales += o.sales; } }
     const goalMonth = C && C.goalMonths.length ? C.goalMonths[C.goalMonths.length - 1] : null;
     let goalPct = null, goalActual = null, goalTarget = null;
     if (goalMonth) {
@@ -994,7 +988,6 @@
         { type: 'line', label: 'Baseline pace', data: D.monthDays.map(() => t.augPerDay), borderColor: '#9aa5b1', borderDash: [6, 4], pointRadius: 0, borderWidth: 2 },
       ] }, options: { maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true }, x: { grid: { display: false } } } } });
     });
-    if (S.leads) out.push(el('section', { class: 'grid two' }, speedCard(S.leads, 'registrar'), leadsPerSaleCard(S.leads)));
     return out;
   }
 
@@ -1089,7 +1082,7 @@
     const bankMonth = C.bankMonths[C.bankMonths.length - 1];
     const bank = bankMonth ? C.cycleBank(CYCLE) : null; // per college, 8th of the cycle month to the 7th of the next
     const bankTot = bank ? Object.fromEntries(Object.entries(bank).map(([c, o]) => [c, { sales: o.sales, collections: o.collections, unclaimed: o.unclaimed }])) : null;
-    const bankAll = bankTot ? Object.values(bankTot).reduce((o, r) => ({ sales: o.sales + r.sales, collections: o.collections + r.collections, unclaimed: o.unclaimed + r.unclaimed }), { sales: 0, collections: 0, unclaimed: 0 }) : null;
+    const bankAll = bankTot && bankMonth >= CYCLE ? Object.values(bankTot).reduce((o, r) => ({ sales: o.sales + r.sales, collections: o.collections + r.collections, unclaimed: o.unclaimed + r.unclaimed }), { sales: 0, collections: 0, unclaimed: 0 }) : null;
     const stale = goalMonth && goalMonth < CYCLE;
     // Day view: the latest complete day (yesterday or earlier) against its goal, and the goal for today.
     const dayGoal = dom => g ? g.find(r => r.dom === dom) : null;
@@ -1100,7 +1093,7 @@
     const dayColl = date => bank ? Object.values(bank).reduce((t, o) => t + o.days.filter(d => d.date === date).reduce((u, d) => u + (d.collections || 0), 0), 0) : null;
     const lastDayColl = lastDay ? dayColl(lastDay) : null;
     const lastDayGoal = lastDay ? dayGoal(+lastDay.slice(8, 10)) : null;
-    const todayGoal = dayGoal(+TODAY.slice(8, 10));
+    const todayGoal = stale ? null : dayGoal(+TODAY.slice(8, 10));
     const fc = cashForecast(C);
 
     out.push(el('section', { class: 'grid two' }, actionsCard(D, C, 'collections'), alertsCard(D, C, 'collections')));
@@ -1108,8 +1101,8 @@
       kpi(lastDay ? `${dShort(lastDay)} vs its goal` : 'Latest complete day', lastDayColl != null && lastDayGoal && lastDayGoal.goal_day ? pct(lastDayColl, lastDayGoal.goal_day) : lastDayColl != null ? randK(lastDayColl) : '–', lastDay ? `${randK(lastDayColl)} banked${lastDayGoal && lastDayGoal.goal_day ? ` vs ${randK(lastDayGoal.goal_day)} day goal` : ' · no day goal'} · a day is complete the next day` : 'no bank data', lastDayGoal && lastDayGoal.goal_day ? (lastDayColl >= lastDayGoal.goal_day ? 'good' : lastDayColl >= 0.9 * lastDayGoal.goal_day ? 'warn' : 'bad') : ''),
       kpi(`Today's goal · ${dShort(TODAY)}`, todayGoal && todayGoal.goal_day != null ? randK(todayGoal.goal_day) : '–', todayGoal ? `cycle ${cycleLabel(goalMonth)} · ${randK(todayGoal.goal_cum)} planned by tonight` : stale ? `no goal tab yet for ${cycleLabel(CYCLE)}` : 'no goal for today', stale ? 'bad' : ''),
       kpi(goalMonth ? `Cycle cash vs goal · ${cycleLabel(goalMonth)}` : 'Cash vs goal', last ? pct(last.actual_cum, goalAtDay) : '–', last ? `${randK(last.actual_cum)} banked to ${dShort(last.date || cycleDayDate(goalMonth, last.dom))} vs ${randK(goalAtDay)} planned` : 'no data', stale ? 'bad' : last && last.actual_cum >= goalAtDay ? 'good' : 'warn'),
-      kpi('Cycle cash forecast', fc ? randK(fc.total) : '–', fc ? `${randK(fc.actual)} by day ${fc.lastDom} · shape of ${fc.cycles} past cycles · goal ${randK(fc.goalTotal)}` : 'needs two completed cycles in the bank tabs', fc && fc.goalTotal ? (fc.total >= fc.goalTotal ? 'good' : fc.total >= 0.9 * fc.goalTotal ? 'warn' : 'bad') : ''),
-      kpi(`Collections banked · cycle ${cycleLabel(CYCLE)}`, bankAll ? randK(bankAll.collections) : '–', bankAll ? `+ ${randK(bankAll.sales)} sales cash · ${randK(bankAll.unclaimed)} unclaimed · to yesterday` : '', bankMonth && bankMonth < CYCLE ? 'bad' : ''),
+      kpi('Cycle cash forecast', fc ? randK(fc.total) : '–', fc ? `${randK(fc.actual)} by day ${fc.lastDom} · shape of ${fc.cycles} past cycles · goal ${randK(fc.goalTotal)}` : 'needs a goal tab for this cycle and two completed cycles in the bank tabs', fc && fc.goalTotal ? (fc.total >= fc.goalTotal ? 'good' : fc.total >= 0.9 * fc.goalTotal ? 'warn' : 'bad') : ''),
+      kpi(`Collections banked · cycle ${cycleLabel(CYCLE)}`, bankAll ? randK(bankAll.collections) : '–', bankAll ? `+ ${randK(bankAll.sales)} sales cash · ${randK(bankAll.unclaimed)} unclaimed · to yesterday` : 'no bank data', bankMonth && bankMonth < CYCLE ? 'bad' : ''),
       kpi(`Cancellation requests · from ${dShort(cur.start)}`, n0(a.total), prev ? `${n0(prev.agg.total)} in the previous cycle` : ''),
       kpi('Save rate', a.saveRate != null ? Math.round(a.saveRate) + '%' : '–', `${n0(a.saved)} saved of ${n0(a.decided)} decided${prev && prev.agg.saveRate != null ? ' · prev ' + Math.round(prev.agg.saveRate) + '%' : ''}`, a.saveRate != null && prev && prev.agg.saveRate != null ? (a.saveRate >= prev.agg.saveRate ? 'good' : 'bad') : ''),
       kpi('Open cases', n0(a.open + a.unprocessed), `${n0(a.open)} not finalised · ${n0(a.unprocessed)} logged, not yet worked`, a.unprocessed > 20 ? 'warn' : ''),
@@ -1258,6 +1251,12 @@
       const cur = sumPPC(col, addDays(asOf, -6), asOf), prev = sumPPC(col, addDays(asOf, -13), addDays(asOf, -7));
       const chg = prev ? 100 * (cur - prev) / prev : null;
       out.spend.push({ college: col, channel: 'PPC', cur, prev, chg, flag: prev > 1000 && chg != null && Math.abs(chg) > 25 });
+      // stopped: no spend at all for more than 3 days after a spell of real spend. Stays on until spend returns
+      // (the weekday comparison below goes quiet once the outage is four weeks old).
+      const lastSpend = Object.keys(A.daily[col] || {}).filter(d => d <= asOf && (((A.daily[col][d] || {}).PPC || {}).cost || 0) > 0).sort().pop();
+      if (lastSpend && lastSpend < addDays(asOf, -3) && sumPPC(col, addDays(lastSpend, -27), lastSpend) / 28 > 500) {
+        out.spend.push({ college: col, channel: 'PPC', stoppedSince: lastSpend }); continue;
+      }
       // zero-spend day: one of the last 3 calendar days under 5% of the same weekday's mean over the previous 4 weeks.
       // Days absent from the file count as zero (Google reports nothing for a day with no spend, e.g. the 27-29 Oct 2026 suspension);
       // comparing with the same weekday keeps scheduled quiet days (Saturdays) from alarming.
@@ -1320,7 +1319,7 @@
       el('div', { class: 'table-wrap dense' }, sortableTable(wcols, wrows, 'spend')),
       el('p', { class: 'note' }, 'Spend from the Google Ads API per college account; enquiries and registrations are CRM new contacts on the PPC channel in the same days. Red when the cost per enquiry is up more than 25% on the previous week; green when down more than 20%. Registrations are shown as they stand: a lead takes two to three weeks to register, so this week will always look thinner than last, and cost per registration is not judged week on week. Facebook spend is only available monthly and is judged on its month-to-date pace in the Attention list.')));
     const items = [];
-    for (const s of sg.spend) if (s.zeroDay) items.push(['bad', `${s.college}: no Google Ads spend on ${dDow(s.zeroDay)} ${dShort(s.zeroDay)} (normally ${randK(s.mean)} a day): paused campaign, budget cap or billing failure`]);
+    for (const s of sg.spend) if (s.stoppedSince) items.push(['bad', `${s.college}: no Google Ads spend since ${dShort(s.stoppedSince)}: check account status and billing`]); else if (s.zeroDay) items.push(['bad', `${s.college}: no Google Ads spend on ${dDow(s.zeroDay)} ${dShort(s.zeroDay)} (normally ${randK(s.mean)} a day): paused campaign, budget cap or billing failure`]);
     for (const s of sg.spend) if (s.flag) items.push([Math.abs(s.chg) > 50 ? 'bad' : 'warn', `${s.college} Google Ads spend ${randK(s.cur)} in the 7 days to ${dShort(sg.asOf)}, ${s.chg > 0 ? 'up' : 'down'} ${Math.round(Math.abs(s.chg))}% on the 7 before (${randK(s.prev)})`]);
     for (const f of sg.facebook) if (f.flag) items.push([Math.abs(f.chg) > 50 ? 'bad' : 'warn', `${f.college} Facebook spend pace ${randK(f.pace)} a day this month vs ${randK(f.ppace)} last month (${arrow(f.chg)})`]);
     for (const x of sg.anomalies) items.push([x.ratio < 0.6 ? 'bad' : 'warn', `${x.college}: ${n0(x.n)} enquiries on ${dDow(x.date)} ${dShort(x.date)} vs ${n0(Math.round(x.mean))} normal for that weekday (${x.ratio < 1 ? '−' : '+'}${Math.round(Math.abs(100 - 100 * x.ratio))}%); ${x.cause}`]);
@@ -1330,51 +1329,33 @@
     return cards;
   }
   // ---------- v2.3: lead funnel (data/leads.json, aggregates only, from the CRM) ----------
-  const hrs = m => m == null ? '–' : m < 90 ? `${Math.round(m)} min` : m < 2880 ? `${n1(m / 60)} h` : `${n1(m / 1440)} days`;
   function channelRows(L, month) {
     const rows = [];
     for (const [col, chs] of Object.entries(L.monthly[month] || {})) for (const [ch, v] of Object.entries(chs)) if (v.registered) rows.push({ name: `${col.split(' ')[0]} ${ch}`, count: v.registered, cash: v.inst_sum * HORIZON, leads: v.leads });
     return rows;
   }
   function monthTotals(L, month) {
-    const t = { leads: 0, allocated: 0, registered: 0, do: 0, inst_sum: 0, inst_n: 0 };
+    const t = { leads: 0, registered: 0, do: 0, inst_sum: 0, inst_n: 0 };
     for (const chs of Object.values(L.monthly[month] || {})) for (const v of Object.values(chs)) for (const k of Object.keys(t)) t[k] += v[k] || 0;
     return t;
   }
   function funnelStripCard(D, L) {
     const t = monthTotals(L, D.month); const link = L.sale_link[D.month] || {}; const age = L.lead_age_at_sale[D.month] || {};
     const salesLinked = Object.values(link).reduce((a, b) => a + b, 0); const old = (age['31–90 days'] || 0) + (age['over 90 days'] || 0);
-    const steps = [['Leads', t.leads], ['Allocated', t.allocated], ['Registered', t.registered], ['Debit order', t.do]];
+    const steps = [['Leads', t.leads], ['Registered', t.registered], ['Debit order', t.do]];
     const max = t.leads || 1;
     return el('div', { class: 'card funnel' }, el('div', { class: 'card-head' }, el('h2', {}, 'Lead funnel · ' + monthLabel(D.month)), el('span', { class: 'xs muted' }, `leads created this month in the CRM · window ${dShort(L.window.from)} – ${dShort(L.window.to)}`)),
       el('div', { class: 'funnel-steps' }, steps.map(([lab, v], i) => el('div', { class: 'funnel-step' }, el('div', { class: 'label' }, lab), el('div', { class: 'value num' }, n0(v)), el('div', { class: 'xs muted' }, i === 0 ? '' : `${pct(v, steps[i - 1][1], 1)} of ${steps[i - 1][0].toLowerCase()}`), progress(v, max, i === steps.length - 1 ? 'good' : '')))),
       el('p', { class: 'note' }, `Sales this month: ${n0(salesLinked)} · ${pct(old, salesLinked)} came from leads older than 30 days and ${pct(link.no_lead_found || 0, salesLinked)} had no enquiry in the CRM at all (walk-ins, referrals, re-enrolments). Lead-to-registration ${pct(t.registered, t.leads, 1)}.`));
   }
-  function speedCard(L, mode) {
-    const src = mode === 'registrar' ? L.speed.by_registrar : L.speed.by_college;
-    const rows = Object.entries(src || {}).map(([k, v]) => ({ name: mode === 'registrar' ? k[0].toUpperCase() + k.slice(1) : k, ...v })).filter(r => r.n >= 10);
-    const cols = [{ key: 'name', label: mode === 'registrar' ? 'Registrar' : 'College' }, { key: 'n', label: 'Leads', num: true }, { key: 'median_min', label: 'Median wait', num: true, fmt: hrs }, { key: 'p75_min', label: '75% within', num: true, fmt: hrs }, { key: 'within_24h_pct', label: 'Within 24 h', num: true, fmt: v => v == null ? '–' : v + '%' }];
-    if (mode !== 'registrar') cols.push({ key: 'never_allocated_pct', label: 'No registrar', num: true, fmt: v => v == null ? '–' : v + '%' });
-    return el('div', { class: 'card' }, el('div', { class: 'card-head' }, el('h2', {}, 'Speed to lead'), el('span', { class: 'xs muted' }, 'enquiry created → registrar assigned in the CRM · last ' + L.window.days + ' days')),
-      rows.length ? sortableTable(cols, rows, 'median_min', { rank: mode === 'registrar' }) : el('div', { class: 'empty' }, 'no data'),
-      el('p', { class: 'note' }, mode === 'registrar' ? 'Wait is measured on the leads each registrar received; it reflects the allocation process, not the registrar. A median in days means that registrar mostly receives old leads re-allocated in bulk. Registrars with fewer than 10 allocated leads are hidden.' : 'No registrar = leads older than 3 days still unallocated. Wait uses the last change of the registrar field, so bulk re-allocations of old leads inflate it. Benchmark: contact within 5 minutes converts far better than within a day.'));
-  }
-  function leadsPerSaleCard(L) {
-    const rows = Object.entries(L.registrars || {}).map(([k, v]) => ({ name: k[0].toUpperCase() + k.slice(1), ...v })).filter(r => r.leads >= 30 && r.conv_pct != null && r.conv_pct < 60);
-    return el('div', { class: 'card' }, el('div', { class: 'card-head' }, el('h2', {}, 'Allocated leads per sale'), el('span', { class: 'xs muted' }, 'CRM leads allocated in the window vs those that registered')),
-      rows.length ? sortableTable([{ key: 'name', label: 'Registrar' }, { key: 'leads', label: 'Leads', num: true }, { key: 'registered', label: 'Registered', num: true }, { key: 'conv_pct', label: 'Conversion', num: true, fmt: v => v == null ? '–' : v + '%' }, { key: 'leads_per_sale', label: 'Per sale', num: true, fmt: v => v == null ? '–' : n1(v) }], rows, 'conv_pct', { rank: true }) : el('div', { class: 'empty' }, 'no data'),
-      el('p', { class: 'note' }, 'Low conversion with many leads = dead-lead effort; check lead quality for that registrar before coaching. Registrars whose CRM field is only set at enrolment are hidden (fewer than 30 leads or conversion above 60%).'));
-  }
   function viewMarketing(D, C) {
     const L = S.leads; const out = [];
     if (!L) { out.push(el('div', { class: 'empty' }, 'No lead data yet. The CRM funnel refresh has not published data/leads.json.')); return out; }
-    const t = monthTotals(L, D.month); const sp = L.speed.by_college || {};
-    const allLeads = Object.values(sp).reduce((a, v) => a + v.n, 0); const w24 = Object.values(sp).reduce((a, v) => a + (v.within_24h_pct || 0) * v.n, 0);
+    const t = monthTotals(L, D.month);
     const pools = { d7_30: 0, d30_plus: 0 }; for (const chs of Object.values(L.pools)) for (const v of Object.values(chs)) { pools.d7_30 += v.d7_30; pools.d30_plus += v.d30_plus; }
     out.push(el('section', { class: 'grid kpis' },
-      kpi((S.leads.demand ? 'New leads · ' : 'Leads · ') + MONTHS_LONG[+D.month.slice(5, 7) - 1], n0(t.leads), `${pct(t.allocated, t.leads)} allocated to a registrar`),
+      kpi((S.leads.demand ? 'New leads · ' : 'Leads · ') + MONTHS_LONG[+D.month.slice(5, 7) - 1], n0(t.leads), 'new contacts created in the CRM this month'),
       kpi('Lead → registration', pct(t.registered, t.leads, 1), `${n0(t.registered)} registered · ${pct(t.do, t.registered)} with debit order`, t.registered / (t.leads || 1) >= 0.04 ? 'good' : 'warn'),
-      kpi('Allocated within 24 h', allLeads ? Math.round(w24 / allLeads) + '%' : '–', 'enquiry → registrar in the CRM', allLeads && w24 / allLeads < 60 ? 'bad' : ''),
       kpi('Unconverted leads', n0(pools.d7_30 + pools.d30_plus), `${n0(pools.d7_30)} aged 7–30 days · ${n0(pools.d30_plus)} older`),
     ));
     const sigs = signalsCards(D, L, S.ads); for (const c of sigs) out.push(c);
@@ -1402,7 +1383,7 @@
     for (const [col, chs] of Object.entries(L.monthly[month] || {})) for (const [ch, v] of Object.entries(chs)) if (v.leads >= 20) {
       const a = ADS && ADS[col] && ADS[col][ch]; const spend = a ? a.cost : null; const enq = DM ? ((DMm2[col] || {})[ch] || {}).enquiries || null : null;
       const cash = v.inst_sum * HORIZON; const perReg = v.registered ? cash / v.registered : null;
-      rows.push({ college: col, channel: ch, enquiries: enq, leads: v.leads, allocPct: pctN(v.allocated, v.leads), registered: v.registered, conv: pctN(v.registered, v.leads), doPct: pctN(v.do, v.registered), inst: v.inst_n ? v.inst_sum / v.inst_n : null, cash,
+      rows.push({ college: col, channel: ch, enquiries: enq, leads: v.leads, registered: v.registered, conv: pctN(v.registered, v.leads), doPct: pctN(v.do, v.registered), inst: v.inst_n ? v.inst_sum / v.inst_n : null, cash,
         spend, cpl: spend != null && (enq || v.leads) ? spend / (enq || v.leads) : null, cpr: spend != null && v.registered ? spend / v.registered : null, perReg, roi: spend ? cash / spend : null });
     }
     return rows; };
@@ -1411,13 +1392,13 @@
     const hasSpend = rows.some(r => r.spend != null);
     const fcols = [{ key: 'college', label: 'College' }, { key: 'channel', label: 'Channel' }];
     if (DM) fcols.push({ key: 'enquiries', label: 'Enquiries', num: true, fmt: v => v == null ? '–' : n0(v) });
-    fcols.push({ key: 'leads', label: DM ? 'New leads' : 'Leads', num: true }, { key: 'allocPct', label: 'Alloc.', num: true, fmt: v => v == null ? '–' : Math.round(v) + '%' }, { key: 'registered', label: 'Reg.', num: true }, { key: 'conv', label: 'Conv.', num: true, fmt: v => v == null ? '–' : n1(v) + '%' }, { key: 'doPct', label: 'D/O', num: true, fmt: v => v == null ? '–' : Math.round(v) + '%' }, { key: 'inst', label: 'Avg inst.', num: true, fmt: rand }, { key: 'cash', label: '12-mo value', num: true, fmt: randK });
+    fcols.push({ key: 'leads', label: DM ? 'New leads' : 'Leads', num: true }, { key: 'registered', label: 'Reg.', num: true }, { key: 'conv', label: 'Conv.', num: true, fmt: v => v == null ? '–' : n1(v) + '%' }, { key: 'doPct', label: 'D/O', num: true, fmt: v => v == null ? '–' : Math.round(v) + '%' }, { key: 'inst', label: 'Avg inst.', num: true, fmt: rand }, { key: 'cash', label: '12-mo value', num: true, fmt: randK });
     if (hasSpend) fcols.push({ key: 'spend', label: 'Ad spend', num: true, fmt: v => v == null ? '–' : randK(v) }, { key: 'cpl', label: 'per enquiry', num: true, fmt: v => v == null ? '–' : rand(v) },
       { key: 'cpr', label: 'per reg.', num: true, render: (v, r) => v == null ? '–' : el('span', { class: r.perReg && v > r.perReg ? 'bad' : r.perReg && v > 0.5 * r.perReg ? 'warn' : 'good' }, rand(v)) },
       { key: 'roi', label: 'Value÷spend', num: true, fmt: v => v == null ? '–' : n1(v) + '×' });
     const adsNote = S.ads && S.ads.accounts ? ' Ad spend: PPC = Google Ads account spend for the month; Facebook = Meta account spend per college (Skills Academy from the Skills_Academy_Backup account). Cost per registration is red when it exceeds the 12-month value of a registration on that channel, amber above half of it. Spend from channels with no CRM leads is not shown.' : ' Spend is not in this table yet.';
     out.push(el('div', { class: 'card' }, el('div', { class: 'card-head' }, el('h2', {}, 'Funnel by college and channel'), el('span', { class: 'xs muted' }, monthLabel(fMonth) + (fMonth !== D.month ? ' (last full month; too few registrations yet in ' + monthLabel(D.month) + ')' : '') + (DM ? ' · enquiries incl. repeats; funnel on new leads' : ' · leads created this month'))), el('div', { class: 'table-wrap dense' }, sortableTable(fcols, rows, 'leads')),
-      el('p', { class: 'note' }, (DM ? 'Enquiries = all submissions on the channel this month (repeats carry the channel of their latest enquiry). Allocation and conversion are measured on new leads. ' : '') + adsNote)));
+      el('p', { class: 'note' }, (DM ? 'Enquiries = all submissions on the channel this month (repeats carry the channel of their latest enquiry). Conversion is measured on new leads. ' : '') + adsNote)));
     // landing pages + lead age at sale
     const colConv = {}; for (const [col, chs] of Object.entries(L.monthly[D.month] || {})) { let l = 0, r = 0; for (const v of Object.values(chs)) { l += v.leads; r += v.registered; } colConv[col] = l ? r / l : 0; }
     const prow = L.pages.filter(p => p.leads >= 50).slice(0, 25).map(p => ({ ...p, conv: pctN(p.registered, p.leads), vs: colConv[p.college] ? 100 * p.registered / p.leads / (100 * colConv[p.college]) : null }));
@@ -1426,7 +1407,7 @@
     const age = L.lead_age_at_sale[D.month] || {}; const ageTot = ageOrder.reduce((a, k) => a + (age[k] || 0), 0);
     const { card: ageCard, canvas: ageCv } = chartCard('Lead age at sale', `${monthLabel(D.month)} · how old was the enquiry when the student registered`, 'short');
     ageCard.append(el('p', { class: 'note' }, `${pct((age['31–90 days'] || 0) + (age['over 90 days'] || 0), ageTot)} of this month's sales came from leads older than 30 days: the re-engagement pool is worth working. "No lead found" = the sale's CRM contact has no enquiry record in the ${L.window.days}-day window (walk-ins, referrals, re-enrolments, or leads older than the window).`));
-    out.push(el('section', { class: 'grid two' }, speedCard(L, 'college'), ageCard));
+    out.push(ageCard);
     out.push(el('div', { class: 'card' }, el('div', { class: 'card-head' }, el('h2', {}, 'Landing pages'), el('span', { class: 'xs muted' }, `top 25 pages by leads · last ${L.window.days} days`)), sortableTable(pcols, prow, 'leads'),
       el('p', { class: 'note' }, 'vs college = page conversion ÷ the college average. WhatsApp pages usually win; paid-landing pages with ▼ need a form or offer test (log it in the Tests register).')));
     // v2.8: paid landing pages — ad spend per page joined to CRM leads and registrations

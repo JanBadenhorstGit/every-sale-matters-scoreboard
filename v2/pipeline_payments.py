@@ -79,7 +79,7 @@ def sales_from_sheets():
             if not d:
                 continue
             college = None
-            for r in ws.iter_rows(min_row=2, values_only=True):
+            for r in v1.sale_rows(ws):
                 registrar = str(v1.g(r, ps.COL_REGISTRAR)).strip()
                 if registrar.startswith("="):
                     continue
@@ -96,7 +96,7 @@ def sales_from_sheets():
                 if str(v1.g(r, ps.COL_STATUS)).strip().lower() == "cancelled":
                     continue
                 crm_digits = re.sub(r"\D", "", crm)
-                course = re.sub(r"\s+", " ", str(v1.g(r, ps.COL_COURSE)).strip())[:60]
+                course = ps.clean_course(v1.g(r, ps.COL_COURSE))
                 sales.append({"day": d, "reg": v1.norm(registrar), "college": college, "course": course, "crm": crm_digits})
         wb.close()
     # the same day can appear in two month sheets (previous/current); keep one copy per (day, reg, crm)

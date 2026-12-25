@@ -257,7 +257,7 @@ def load_sales():
             if not d:
                 continue
             college = None
-            for r in ws.iter_rows(min_row=2, values_only=True):
+            for r in v1.sale_rows(ws):
                 registrar = str(v1.g(r, 0)).strip()
                 if registrar.startswith("="):
                     label = str(v1.g(r, 1)).lower()

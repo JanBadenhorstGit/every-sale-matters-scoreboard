@@ -24,7 +24,7 @@ import scoreboard_pipeline as v1  # noqa: E402  (reuses sheet IDs, download, cou
 DATA = HERE / "data"
 OUT = DATA / "sales.json"
 
-# Registration Spreadsheet column positions (0-based) — see the sheet header row.
+# Column positions in the fixed layout returned by v1.sale_rows() (it finds the real columns by heading).
 COL_REGISTRAR, COL_CRM, COL_STUDENT = 0, 2, 4
 COL_PAID, COL_DO, COL_STATUS = 10, 11, 12
 COL_FP_DATE, COL_FP_AMT, COL_PARGO = 13, 14, 17
@@ -33,6 +33,7 @@ COL_COURSE = 7
 ACTIVE_DAYS = 30  # sold within this many calendar days = active; none = inactive (dropped from expected)
 EXCLUDED = {"clarenceb"}  # per the comparison report's Method tab
 
+PAID_MAX = 50000.0  # no course costs more than this
 ONCE_OFF_MIN = 3000.0  # a "1st Payment" above this is a once-off (full fee / large deposit), not a monthly instalment
 
 INSTALMENT_BANDS = [("lt400", 0, 400), ("b400_699", 400, 700), ("b700_1499", 700, 1500), ("ge1500", 1500, 10**9)]
@@ -111,6 +112,38 @@ def section_college(label):
     return None
 
 
+# The Course cell sometimes holds a phone number, ID number, student number or a person's name typed in the wrong
+# column. This file is public, so only text that reads like a course is ever written; the rest is "Course not captured".
+COURSE_WORDS = re.compile(r"mat+(ric|ic|rix)|certif|course|digital|icb|nated|\bn[1-6]\b|occupational|management|qcto|diploma|skills|"
+                          r"module|training|bookkeep|account|admin|business|studies|health|safety|child|human resource|marketing|"
+                          r"beauty|computer|project|bursary|short", re.I)
+
+
+def clean_course(v):
+    t = re.sub(r"\s+", " ", str(v or "").strip())
+    if not t:
+        return ""
+    t = re.sub(r"\S+@\S+", " ", t)                              # email addresses
+    t = re.sub(r"\+?\(?\d[\d\s().-]{6,}\d", " ", t)          # phone and ID numbers, however they are spaced
+    t = re.sub(r"\b[A-Za-z]{0,6}\d{5,}\S*", " ", t)            # student numbers and other long codes
+    t = re.sub(r"\s+", " ", t).strip()[:60]
+    return t if COURSE_WORDS.search(t) else "Course not captured"
+
+
+def clean_course_day(mix):
+    """Apply clean_course to one stored day, merging entries that end up with the same name."""
+    out = {}
+    for name, v in mix.items():
+        n = clean_course(name)
+        if n not in out or not isinstance(v, dict) or not isinstance(out[n], dict):
+            out[n] = dict(v) if isinstance(v, dict) else v
+        else:
+            for k, x in v.items():
+                if isinstance(x, (int, float)):
+                    out[n][k] = (out[n].get(k) or 0) + x
+    return out
+
+
 NOT_PEOPLE = {"cancelled", "staff bursary", "total", "registrar"}
 
 
@@ -124,7 +157,7 @@ def parse_day_tab(ws, tab_date):
     college_of = {}
     courses = {}
     current_college = None
-    for r in ws.iter_rows(min_row=2, values_only=True):
+    for r in v1.sale_rows(ws):
         registrar = str(v1.g(r, COL_REGISTRAR)).strip()
         if registrar.startswith("="):
             current_college = section_college(v1.g(r, 1)) or current_college
@@ -146,6 +179,8 @@ def parse_day_tab(ws, tab_date):
         if str(v1.g(r, COL_DO)).strip().upper() == "X":
             rec["do"] += 1
         paid = parse_amount(v1.g(r, COL_PAID))
+        if paid and paid > PAID_MAX:
+            paid = None  # a capture error (a phone or ID number typed in the Paid column), never money
         if paid and paid > 0:
             rec["paid_n"] += 1
             rec["paid_amt"] += paid
@@ -173,7 +208,7 @@ def parse_day_tab(ws, tab_date):
         fp = parse_date(v1.g(r, COL_FP_DATE))
         lead = (fp - tab_date).days if fp else None
         rec["lead"][band(lead, LEADTIME_BANDS)] += 1
-        course = re.sub(r"\s+", " ", str(v1.g(r, COL_COURSE)).strip())[:60]
+        course = clean_course(v1.g(r, COL_COURSE))
         if course:
             c = courses.setdefault(course, {"n": 0, "do": 0, "paid_n": 0, "paid_amt": 0.0,
                                             "inst_sum": 0.0, "inst_n": 0, "once_n": 0, "once_amt": 0.0, "once_due": 0.0,
@@ -301,8 +336,9 @@ def main():
             print(f"could not read previous sales.json: {e}", file=sys.stderr)
     days = {**old, **fresh_days}
     # month sheets carry every working day's tab from day one; drop the empty future tabs
-    days = {d: v for d, v in days.items() if d <= base["latest_day"]}
-    courses = {**old_courses, **fresh_courses}
+    # a tab without a single registration is a closed or not-yet-captured day, so it must not count as a selling day
+    days = {d: v for d, v in days.items() if d <= base["latest_day"] and (v or d == base["latest_day"])}
+    courses = {d: clean_course_day(mix) for d, mix in {**old_courses, **fresh_courses}.items()}
 
     # 4. Roster, derived from the sales sheets themselves (no manual roster to maintain).
     #    Active = sold in the last ACTIVE_DAYS calendar days. First sale inside that window = new starter.

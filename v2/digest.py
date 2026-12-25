@@ -18,7 +18,7 @@ def main(sales, coll, leads=None):
         LD = None
     age = (datetime.date.today() - datetime.date.fromisoformat(S['latest_day'])).days
     if age > 4:
-        sys.exit(f"STALE: sales data ends {S['latest_day']} ({age} days ago, generated {S['generated_at']}); do not send the highlights")
+        sys.exit(f"STALE: sales data ends {S['latest_day']} ({age} days ago, generated {S['generated_at']}): either nobody has captured a sale since then or the refresh has stopped; do not send the highlights")
     month = S['month']; days = {k: v for k, v in S['days'].items() if k.startswith(month)}
     latest = S['latest_day']; today = days.get(latest, {})
     people = {p['key']: p for p in S['roster']}
@@ -106,7 +106,7 @@ def main(sales, coll, leads=None):
         pr = cyc[prev_key]['rows']; ps = sum(1 for r in pr if r.get('status') == 'Saved'); pc = sum(1 for r in pr if r.get('status') == 'Cancel')
         if ps + pc and saved + canc and 100 * saved / (saved + canc) < 100 * ps / (ps + pc) - 5:
             alerts.append(f"RED  Save rate {100*saved/(saved+canc):.0f}% vs {100*ps/(ps+pc):.0f}% last cycle")
-    if last and last[2] and last[1] < 0.9 * last[2] and not last[3]: alerts.append(f"AMBER Cash behind goal: R{last[1]/1e6:.2f}m vs R{last[2]/1e6:.2f}m planned")
+    if last and gm == cycle_key and last[2] and last[1] < 0.9 * last[2] and not last[3]: alerts.append(f"AMBER Cash behind goal: R{last[1]/1e6:.2f}m vs R{last[2]/1e6:.2f}m planned")
     for f in ((LD or {}).get('sources', {}).get('flags', [])):
         alerts.append(f"AMBER Placement leak: {f['college'].split()[0]} {f['path'].split('/')[-1]} · {f['third_party_leads']:,} third-party leads, {f['third_party_registered']} registered")
     bank_latest = sorted(C['bank'])[-1]
@@ -119,8 +119,8 @@ def main(sales, coll, leads=None):
         if up_to:
             bank_sum = 0.0; filled = set()
             for mk, lo, hi in ((gm, 8, 31), (gm_next, 1, 7)):
-                for rows in C['bank'].get(mk, {}).values():
-                    for x in rows:
+                for bank_rows in C['bank'].get(mk, {}).values():
+                    for x in bank_rows:
                         dd = day_date(gm, x['dom']) if lo <= x['dom'] <= hi else None
                         if dd and dd <= up_to and x.get('collections') is not None: bank_sum += x['collections']; filled.add(dd)
             missing = []; dd = day_date(gm, 8)
@@ -195,7 +195,7 @@ def main(sales, coll, leads=None):
     L.append('COLLECTIONS')
     if last_day: L.append(f"- {last_day.strftime('%a %-d %b')} (latest complete day): R{coll_on(last_day)/1e3:,.0f}k banked" + (f" vs R{last_day_goal['goal_day']/1e3:,.0f}k day goal" if last_day_goal and last_day_goal.get('goal_day') else " · no day goal"))
     if today_goal and today_goal.get('goal_day') is not None: L.append(f"- Today's goal ({sast_today.strftime('%a %-d %b')}): R{today_goal['goal_day']/1e3:,.0f}k · R{today_goal['goal_cum']/1e6:.2f}m planned by tonight")
-    if last: L.append(f"- Cycle cash vs goal ({cycle_label}): R{last[1]/1e6:.2f}m banked to {last[0]} {gl if last[0] >= 8 else nxt.strftime('%b')} vs R{last[2]/1e6:.2f}m planned" + (" (goal tab not filled past " + str([r['dom'] for r in g if r.get('actual_cum') is not None and not r.get('derived')][-1]) + f" {gl}; rest from bank tabs)" if last[3] else ''))
+    if last and gm == cycle_key: L.append(f"- Cycle cash vs goal ({cycle_label}): R{last[1]/1e6:.2f}m banked to {last[0]} {gl if last[0] >= 8 else nxt.strftime('%b')} vs R{last[2]/1e6:.2f}m planned" + (" (goal tab not filled past " + str([r['dom'] for r in g if r.get('actual_cum') is not None and not r.get('derived')][-1]) + f" {gl}; rest from bank tabs)" if last[3] else ''))
     if cur: L.append(f"- Cancellation requests this cycle: {len(rows)} · {saved} saved, {canc} cancelled · save rate {100*saved/max(1,saved+canc):.0f}% · {unproc} logged but not yet worked · {logged_today} logged {dl}")
     if cat: L.append('- Main reasons: ' + ', '.join(f"{c} {n}" for c, n in cat))
     L.append('')
@@ -204,12 +204,9 @@ def main(sales, coll, leads=None):
         tot = collections.Counter(); chs = []
         for col, cc in LD['monthly'][month].items():
             for ch, v in cc.items():
-                for k in ('leads', 'allocated', 'registered', 'do'): tot[k] += v[k]
+                for k in ('leads', 'registered', 'do'): tot[k] += v[k]
                 if v['leads'] >= 100: chs.append((f"{col.split()[0]} {ch}", v['leads'], 100 * v['registered'] / v['leads']))
-        sp = LD.get('speed', {}).get('by_college', {})
-        n_all = sum(v['n'] for v in sp.values()); w24 = sum((v.get('within_24h_pct') or 0) * v['n'] for v in sp.values()) / n_all if n_all else None
-        L.append(f"- Leads created this month: {tot['leads']:,} · {100*tot['allocated']/max(1,tot['leads']):.0f}% allocated · {tot['registered']:,} registered ({100*tot['registered']/max(1,tot['leads']):.1f}%)")
-        if w24 is not None: L.append(f"- Allocated to a registrar within 24 h: {w24:.0f}% (median " + ', '.join(f"{c.split()[0]} {v['median_min']/60:.0f} h" for c, v in sp.items() if v.get('median_min')) + ')')
+        L.append(f"- Leads created this month: {tot['leads']:,} · {tot['registered']:,} registered ({100*tot['registered']/max(1,tot['leads']):.1f}%)")
         chs.sort(key=lambda x: -x[2])
         if chs: L.append('- Best converting channels: ' + ', '.join(f"{n} {p:.1f}%" for n, l, p in chs[:3]) + ' · weakest: ' + ', '.join(f"{n} {p:.1f}%" for n, l, p in chs[-2:]))
         for f in LD.get('sources', {}).get('flags', []):
@@ -280,6 +277,11 @@ def spend_signals(ADS, LD):
         cur = span(col, as_of - _dt.timedelta(days=6), as_of); prev = span(col, as_of - _dt.timedelta(days=13), as_of - _dt.timedelta(days=7))
         if prev > 1000 and abs(cur - prev) / prev > 0.25:
             out.append(f"- MARKETING {col.split()[0]} Google Ads spend {'up' if cur > prev else 'down'} {abs(cur - prev) / prev * 100:.0f}% week on week (R{cur/1000:,.0f}k vs R{prev/1000:,.0f}k, 7 days to {as_of.strftime('%-d %b')})")
+        spent = sorted(k for k, v in (daily.get(col) or {}).items() if k <= as_of.isoformat() and ((v or {}).get('PPC') or {}).get('cost'))
+        if spent:  # stopped for more than 3 days: say so until spend returns
+            ld = _dt.date.fromisoformat(spent[-1])
+            if (as_of - ld).days > 3 and span(col, ld - _dt.timedelta(days=27), ld) / 28 > 500:
+                out.append(f"- MARKETING {col.split()[0]}: no Google Ads spend since {ld.strftime('%a %-d %b')}. Check account status and billing."); continue
         for i in (2, 1, 0):
             d = as_of - _dt.timedelta(days=i); mean = sum(cost(col, d - _dt.timedelta(days=k)) for k in (7, 14, 21, 28)) / 4
             if mean > 500 and cost(col, d) < 0.05 * mean:

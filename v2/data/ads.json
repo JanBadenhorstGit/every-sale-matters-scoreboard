@@ -1,5 +1,5 @@
 {
-"generated_at": "2026-12-16T05:58:31.000Z",
+"generated_at": "2026-12-25T10:41:02.000Z",
 "source": "PPC = Google Ads API campaign report (cost_micros/1e6, ZAR). Facebook = Meta Marketing API account-level amount_spent (ZAR). Matric College Facebook spend not available yet.",
 "accounts": {
 "PPC": {
@@ -527,7 +527,7 @@
 "PPC": {
 "cost": 3123,
 "clicks": 1635,
-"conv": 272
+"conv": 274
 },
 "Facebook": {
 "cost": 1857
@@ -537,7 +537,7 @@
 "PPC": {
 "cost": 4365,
 "clicks": 1673,
-"conv": 376
+"conv": 377
 },
 "Facebook": {
 "cost": 2787
@@ -559,9 +559,9 @@
 },
 "2026-11-03": {
 "PPC": {
-"cost": 4747,
+"cost": 4748,
 "clicks": 1730,
-"conv": 395
+"conv": 398
 },
 "Facebook": {
 "cost": 2570
@@ -571,7 +571,7 @@
 "PPC": {
 "cost": 4290,
 "clicks": 1866,
-"conv": 388
+"conv": 393
 },
 "Facebook": {
 "cost": 2517
@@ -591,7 +591,7 @@
 "PPC": {
 "cost": 4898,
 "clicks": 1866,
-"conv": 400
+"conv": 401
 },
 "Facebook": {
 "cost": 2507
@@ -601,7 +601,7 @@
 "PPC": {
 "cost": 3573,
 "clicks": 1499,
-"conv": 290
+"conv": 293
 },
 "Facebook": {
 "cost": 1553
@@ -611,7 +611,7 @@
 "PPC": {
 "cost": 3235,
 "clicks": 1645,
-"conv": 246
+"conv": 249
 },
 "Facebook": {
 "cost": 1753
@@ -629,9 +629,9 @@
 },
 "2026-11-10": {
 "PPC": {
-"cost": 4927,
+"cost": 4928,
 "clicks": 2223,
-"conv": 477
+"conv": 481
 },
 "Facebook": {
 "cost": 2391
@@ -639,9 +639,9 @@
 },
 "2026-11-11": {
 "PPC": {
-"cost": 5914,
-"clicks": 2307,
-"conv": 490
+"cost": 5918,
+"clicks": 2308,
+"conv": 493
 },
 "Facebook": {
 "cost": 2773
@@ -651,7 +651,7 @@
 "PPC": {
 "cost": 6095,
 "clicks": 2343,
-"conv": 493
+"conv": 500
 },
 "Facebook": {
 "cost": 2649
@@ -660,8 +660,8 @@
 "2026-11-13": {
 "PPC": {
 "cost": 4233,
-"clicks": 1920,
-"conv": 323
+"clicks": 1919,
+"conv": 324
 },
 "Facebook": {
 "cost": 617
@@ -669,9 +669,9 @@
 },
 "2026-11-15": {
 "PPC": {
-"cost": 3305,
-"clicks": 1861,
-"conv": 243
+"cost": 3267,
+"clicks": 1848,
+"conv": 264
 }
 },
 "2026-12-01": {
@@ -731,12 +731,134 @@
 },
 "2026-12-14": {
 "Facebook": {
-"cost": 3510
+"cost": 3511
 }
 },
 "2026-12-15": {
 "Facebook": {
-"cost": 3460
+"cost": 3477
+}
+},
+"2026-12-16": {
+"Facebook": {
+"cost": 3305
+}
+},
+"2026-12-17": {
+"Facebook": {
+"cost": 3397
+}
+},
+"2026-12-18": {
+"Facebook": {
+"cost": 2107
+}
+},
+"2026-12-20": {
+"Facebook": {
+"cost": 2397
+}
+},
+"2026-12-21": {
+"Facebook": {
+"cost": 3622
+}
+},
+"2026-12-22": {
+"Facebook": {
+"cost": 3524
+}
+},
+"2026-12-23": {
+"Facebook": {
+"cost": 1311
+}
+},
+"2026-12-24": {
+"Facebook": {
+"cost": 1562
+}
+},
+"2026-11-16": {
+"PPC": {
+"cost": 5123,
+"clicks": 2116,
+"conv": 426
+}
+},
+"2026-11-17": {
+"PPC": {
+"cost": 6638,
+"clicks": 2483,
+"conv": 551
+}
+},
+"2026-11-18": {
+"PPC": {
+"cost": 5964,
+"clicks": 2426,
+"conv": 505
+}
+},
+"2026-11-19": {
+"PPC": {
+"cost": 5697,
+"clicks": 2359,
+"conv": 507
+}
+},
+"2026-11-20": {
+"PPC": {
+"cost": 4252,
+"clicks": 1840,
+"conv": 354
+}
+},
+"2026-11-22": {
+"PPC": {
+"cost": 3326,
+"clicks": 1884,
+"conv": 315
+}
+},
+"2026-11-23": {
+"PPC": {
+"cost": 2767,
+"clicks": 1173,
+"conv": 241
+},
+"Facebook": {
+"cost": 1306
+}
+},
+"2026-11-24": {
+"Facebook": {
+"cost": 1500
+}
+},
+"2026-11-25": {
+"Facebook": {
+"cost": 1409
+}
+},
+"2026-11-26": {
+"Facebook": {
+"cost": 1491
+}
+},
+"2026-11-27": {
+"Facebook": {
+"cost": 933
+}
+},
+"2026-11-29": {
+"Facebook": {
+"cost": 1040
+}
+},
+"2026-11-30": {
+"Facebook": {
+"cost": 1554
 }
 }
 },
@@ -1265,9 +1387,9 @@
 },
 "2026-11-01": {
 "PPC": {
-"cost": 5708,
-"clicks": 3501,
-"conv": 371
+"cost": 5706,
+"clicks": 3500,
+"conv": 373
 },
 "Facebook": {
 "cost": 1400
@@ -1277,7 +1399,7 @@
 "PPC": {
 "cost": 8737,
 "clicks": 4466,
-"conv": 612
+"conv": 617
 },
 "Facebook": {
 "cost": 2021
@@ -1287,7 +1409,7 @@
 "PPC": {
 "cost": 8212,
 "clicks": 4219,
-"conv": 711
+"conv": 715
 },
 "Facebook": {
 "cost": 1911
@@ -1297,7 +1419,7 @@
 "PPC": {
 "cost": 7585,
 "clicks": 3668,
-"conv": 601
+"conv": 610
 },
 "Facebook": {
 "cost": 1737
@@ -1315,9 +1437,9 @@
 },
 "2026-11-05": {
 "PPC": {
-"cost": 7812,
-"clicks": 4099,
-"conv": 679
+"cost": 7814,
+"clicks": 4098,
+"conv": 684
 },
 "Facebook": {
 "cost": 1836
@@ -1327,7 +1449,7 @@
 "PPC": {
 "cost": 3493,
 "clicks": 1131,
-"conv": 321
+"conv": 322
 },
 "Facebook": {
 "cost": 1022
@@ -1337,7 +1459,7 @@
 "PPC": {
 "cost": 5842,
 "clicks": 4804,
-"conv": 424
+"conv": 428
 },
 "Facebook": {
 "cost": 606
@@ -1345,16 +1467,16 @@
 },
 "2026-11-09": {
 "PPC": {
-"cost": 10643,
-"clicks": 6992,
-"conv": 941
+"cost": 10636,
+"clicks": 6984,
+"conv": 954
 }
 },
 "2026-11-10": {
 "PPC": {
 "cost": 9112,
 "clicks": 5204,
-"conv": 848
+"conv": 857
 },
 "Facebook": {
 "cost": 1764
@@ -1362,9 +1484,9 @@
 },
 "2026-11-11": {
 "PPC": {
-"cost": 12136,
+"cost": 12139,
 "clicks": 8855,
-"conv": 1005
+"conv": 1009
 },
 "Facebook": {
 "cost": 2160
@@ -1374,7 +1496,7 @@
 "PPC": {
 "cost": 10888,
 "clicks": 7784,
-"conv": 940
+"conv": 952
 },
 "Facebook": {
 "cost": 1905
@@ -1383,8 +1505,8 @@
 "2026-11-13": {
 "PPC": {
 "cost": 6210,
-"clicks": 4083,
-"conv": 490
+"clicks": 4082,
+"conv": 506
 },
 "Facebook": {
 "cost": 527
@@ -1392,9 +1514,9 @@
 },
 "2026-11-15": {
 "PPC": {
-"cost": 3960,
-"clicks": 1572,
-"conv": 330
+"cost": 3896,
+"clicks": 1553,
+"conv": 344
 }
 },
 "2026-12-01": {
@@ -1454,12 +1576,121 @@
 },
 "2026-12-14": {
 "Facebook": {
-"cost": 2563
+"cost": 2564
 }
 },
 "2026-12-15": {
 "Facebook": {
-"cost": 2826
+"cost": 2855
+}
+},
+"2026-12-16": {
+"Facebook": {
+"cost": 2930
+}
+},
+"2026-12-17": {
+"Facebook": {
+"cost": 2946
+}
+},
+"2026-12-18": {
+"Facebook": {
+"cost": 1728
+}
+},
+"2026-12-20": {
+"Facebook": {
+"cost": 2118
+}
+},
+"2026-12-21": {
+"Facebook": {
+"cost": 3217
+}
+},
+"2026-12-22": {
+"Facebook": {
+"cost": 3023
+}
+},
+"2026-11-16": {
+"PPC": {
+"cost": 8171,
+"clicks": 3451,
+"conv": 830
+}
+},
+"2026-11-17": {
+"PPC": {
+"cost": 9020,
+"clicks": 3923,
+"conv": 810
+}
+},
+"2026-11-18": {
+"PPC": {
+"cost": 11098,
+"clicks": 3527,
+"conv": 943
+}
+},
+"2026-11-19": {
+"PPC": {
+"cost": 8793,
+"clicks": 2951,
+"conv": 860
+}
+},
+"2026-11-20": {
+"PPC": {
+"cost": 5739,
+"clicks": 1884,
+"conv": 469
+}
+},
+"2026-11-22": {
+"PPC": {
+"cost": 4216,
+"clicks": 1346,
+"conv": 354
+}
+},
+"2026-11-23": {
+"PPC": {
+"cost": 3911,
+"clicks": 1527,
+"conv": 356
+}
+},
+"2026-11-24": {
+"Facebook": {
+"cost": 710
+}
+},
+"2026-11-25": {
+"Facebook": {
+"cost": 806
+}
+},
+"2026-11-26": {
+"Facebook": {
+"cost": 779
+}
+},
+"2026-11-27": {
+"Facebook": {
+"cost": 501
+}
+},
+"2026-11-29": {
+"Facebook": {
+"cost": 544
+}
+},
+"2026-11-30": {
+"Facebook": {
+"cost": 776
 }
 }
 },
@@ -1976,7 +2207,7 @@
 "PPC": {
 "cost": 481,
 "clicks": 151,
-"conv": 18
+"conv": 19
 },
 "Facebook": {
 "cost": 3575
@@ -1986,7 +2217,7 @@
 "PPC": {
 "cost": 1613,
 "clicks": 479,
-"conv": 85
+"conv": 86
 },
 "Facebook": {
 "cost": 2347
@@ -2010,7 +2241,7 @@
 "PPC": {
 "cost": 1862,
 "clicks": 470,
-"conv": 88
+"conv": 94
 },
 "Facebook": {
 "cost": 2213
@@ -2020,7 +2251,7 @@
 "PPC": {
 "cost": 1142,
 "clicks": 352,
-"conv": 52
+"conv": 53
 },
 "Facebook": {
 "cost": 1995
@@ -2040,7 +2271,7 @@
 "PPC": {
 "cost": 1824,
 "clicks": 423,
-"conv": 90
+"conv": 95
 },
 "Facebook": {
 "cost": 2156
@@ -2070,7 +2301,7 @@
 "PPC": {
 "cost": 1735,
 "clicks": 397,
-"conv": 103
+"conv": 107
 },
 "Facebook": {
 "cost": 2262
@@ -2080,7 +2311,7 @@
 "PPC": {
 "cost": 2591,
 "clicks": 544,
-"conv": 118
+"conv": 121
 },
 "Facebook": {
 "cost": 1972
@@ -2090,7 +2321,7 @@
 "PPC": {
 "cost": 2633,
 "clicks": 550,
-"conv": 121
+"conv": 128
 },
 "Facebook": {
 "cost": 2292
@@ -2100,7 +2331,7 @@
 "PPC": {
 "cost": 3131,
 "clicks": 759,
-"conv": 124
+"conv": 138
 },
 "Facebook": {
 "cost": 2215
@@ -2110,7 +2341,7 @@
 "PPC": {
 "cost": 1356,
 "clicks": 326,
-"conv": 50
+"conv": 53
 },
 "Facebook": {
 "cost": 548
@@ -2118,9 +2349,9 @@
 },
 "2026-11-15": {
 "PPC": {
-"cost": 684,
-"clicks": 218,
-"conv": 33
+"cost": 687,
+"clicks": 220,
+"conv": 38
 }
 },
 "2026-12-01": {
@@ -2180,12 +2411,131 @@
 },
 "2026-12-14": {
 "Facebook": {
-"cost": 2667
+"cost": 2671
 }
 },
 "2026-12-15": {
 "Facebook": {
-"cost": 2820
+"cost": 2861
+}
+},
+"2026-12-16": {
+"Facebook": {
+"cost": 2866
+}
+},
+"2026-12-17": {
+"Facebook": {
+"cost": 2834
+}
+},
+"2026-12-18": {
+"Facebook": {
+"cost": 1797
+}
+},
+"2026-12-20": {
+"Facebook": {
+"cost": 2053
+}
+},
+"2026-12-21": {
+"Facebook": {
+"cost": 3153
+}
+},
+"2026-12-22": {
+"Facebook": {
+"cost": 2919
+}
+},
+"2026-12-23": {
+"Facebook": {
+"cost": 956
+}
+},
+"2026-12-24": {
+"Facebook": {
+"cost": 1103
+}
+},
+"2026-11-16": {
+"PPC": {
+"cost": 1662,
+"clicks": 502,
+"conv": 91
+}
+},
+"2026-11-17": {
+"PPC": {
+"cost": 2191,
+"clicks": 589,
+"conv": 97
+}
+},
+"2026-11-18": {
+"PPC": {
+"cost": 2368,
+"clicks": 568,
+"conv": 123
+}
+},
+"2026-11-19": {
+"PPC": {
+"cost": 2133,
+"clicks": 465,
+"conv": 108
+}
+},
+"2026-11-20": {
+"PPC": {
+"cost": 991,
+"clicks": 202,
+"conv": 64
+}
+},
+"2026-11-22": {
+"PPC": {
+"cost": 719,
+"clicks": 179,
+"conv": 34
+}
+},
+"2026-11-23": {
+"PPC": {
+"cost": 859,
+"clicks": 189,
+"conv": 44
+}
+},
+"2026-11-24": {
+"Facebook": {
+"cost": 1090
+}
+},
+"2026-11-25": {
+"Facebook": {
+"cost": 1276
+}
+},
+"2026-11-26": {
+"Facebook": {
+"cost": 1284
+}
+},
+"2026-11-27": {
+"Facebook": {
+"cost": 775
+}
+},
+"2026-11-29": {
+"Facebook": {
+"cost": 919
+}
+},
+"2026-11-30": {
+"Facebook": {
+"cost": 1321
 }
 }
 }
@@ -2829,9 +3179,9 @@
 "2026-11": {
 "Skills Academy": {
 "PPC": {
-"cost": 57416,
-"clicks": 24461,
-"conv": 4813,
+"cost": 91151,
+"clicks": 38729,
+"conv": 7766,
 "impressions": 84992,
 "campaigns": {
 "Beauty Courses 2026": {
@@ -2914,9 +3264,9 @@
 },
 "Matric College": {
 "PPC": {
-"cost": 100338,
-"clicks": 60378,
-"conv": 8273,
+"cost": 151218,
+"clicks": 78957,
+"conv": 12993,
 "impressions": 278163,
 "campaigns": {
 "Matric Campaign 2026": {
@@ -2971,9 +3321,9 @@
 },
 "Bellview Inst.": {
 "PPC": {
-"cost": 20729,
-"clicks": 5020,
-"conv": 963,
+"cost": 31655,
+"clicks": 7716,
+"conv": 1574,
 "impressions": 6085,
 "campaigns": {
 "Matric Upgrade Campaign 2026": {
@@ -3044,23 +3394,23 @@
 "2026-12": {
 "Skills Academy": {
 "Facebook": {
-"cost": 29106,
-"impressions": 2252419,
-"clicks": 54966
+"cost": 50453,
+"impressions": 3517579,
+"clicks": 84210
 }
 },
 "Bellview Inst.": {
 "Facebook": {
-"cost": 25789,
-"impressions": 1206898,
-"clicks": 33975
+"cost": 43451,
+"impressions": 1899475,
+"clicks": 52608
 }
 },
 "Matric College": {
 "Facebook": {
-"cost": 22411,
-"impressions": 1881425,
-"clicks": 49365
+"cost": 37997,
+"impressions": 2950930,
+"clicks": 73979
 }
 }
 }
