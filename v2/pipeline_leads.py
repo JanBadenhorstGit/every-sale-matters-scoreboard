@@ -98,6 +98,13 @@ def fetch_entries(sid: str, day: date):
     return rows
 
 
+def cache_ok(f, d, today, refetch_days):
+    """A cached day is reusable when it is old enough and was saved after that day had ended.
+    Without the second test, a day read while still in progress stays half-counted if the next runs are missed."""
+    if not f.exists() or (today - d).days <= refetch_days: return False
+    return datetime.fromtimestamp(f.stat().st_mtime, SAST).date() >= d + timedelta(days=2)
+
+
 def load_demand_entries(days, refetch_days=2):
     """{(college, contact_id, sast_datetime)} for every submission in the window, cached per automation-day."""
     AUTO_RAW.mkdir(parents=True, exist_ok=True)
@@ -107,7 +114,7 @@ def load_demand_entries(days, refetch_days=2):
     for sid, college in DEMAND_AUTOMATIONS.items():
         for d in fetch_days:
             f = AUTO_RAW / f"{sid}_{d.isoformat()}.json"
-            if f.exists() and (today - d).days > refetch_days:
+            if cache_ok(f, d, today, refetch_days):
                 rows = json.loads(f.read_text())
             else:
                 rows = fetch_entries(sid, d)
@@ -305,7 +312,7 @@ def main():
     contacts = {}
     for i, d in enumerate(sorted(days)):
         f = RAW / f"{d.isoformat()}.json"
-        if f.exists() and (today - d).days > a.refetch:
+        if cache_ok(f, d, today, a.refetch):
             raw = json.loads(f.read_text())
         else:
             raw = strip(fetch_day(d))
@@ -435,7 +442,7 @@ def main():
                 need[t.date()].add(cid)
         for d, ids in sorted(need.items()):
             f = AUTO_RAW / f"contacts_{d.isoformat()}.json"
-            if f.exists() and (today - d).days > a.refetch:
+            if cache_ok(f, d, today, a.refetch):
                 raw = json.loads(f.read_text())
             else:
                 raw = strip(fetch_ids(ids))
