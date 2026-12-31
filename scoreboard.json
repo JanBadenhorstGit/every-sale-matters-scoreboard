@@ -1,23 +1,23 @@
 {
- "generated_at": "2026-12-30T20:41:31",
- "latest_day": "2026-12-22",
+ "generated_at": "2026-12-31T14:15:43",
+ "latest_day": "2026-12-31",
  "month": "2026-12",
  "config_stale": false,
- "month_recorded_days": 15,
+ "month_recorded_days": 16,
  "aug_recorded_days": 20,
  "people": [
   {
    "name": "Duduzile",
    "college": "Bellview Inst.",
    "aug_per_day": 2.45,
-   "today": 5,
-   "yesterday": 0,
-   "week": 5,
-   "month": 46,
+   "today": 3,
+   "yesterday": 5,
+   "week": 3,
+   "month": 49,
    "best_day": 8,
    "prev_best": 8,
    "incentive": {
-    "debit_orders": 5,
+    "debit_orders": 3,
     "enrolment_incentive": 0,
     "cash_collected": 0.0,
     "cash_incentive": 0,
@@ -25,21 +25,21 @@
     "total": 0,
     "next_level_at": 25,
     "next_level_amount": 400,
-    "to_next_level": 20
+    "to_next_level": 22
    }
   },
   {
    "name": "Lesego",
    "college": "Bellview Inst.",
    "aug_per_day": 1.6,
-   "today": 4,
-   "yesterday": 1,
-   "week": 5,
+   "today": 0,
+   "yesterday": 4,
+   "week": 0,
    "month": 33,
    "best_day": 6,
    "prev_best": 6,
    "incentive": {
-    "debit_orders": 5,
+    "debit_orders": 0,
     "enrolment_incentive": 0,
     "cash_collected": 0.0,
     "cash_incentive": 0,
@@ -47,21 +47,21 @@
     "total": 0,
     "next_level_at": 25,
     "next_level_amount": 400,
-    "to_next_level": 20
+    "to_next_level": 25
    }
   },
   {
    "name": "Andre",
    "college": "Skills Academy",
    "aug_per_day": 2.6,
-   "today": 2,
-   "yesterday": 0,
-   "week": 2,
-   "month": 27,
-   "best_day": 19,
+   "today": 20,
+   "yesterday": 2,
+   "week": 20,
+   "month": 47,
+   "best_day": 20,
    "prev_best": 19,
    "incentive": {
-    "debit_orders": 2,
+    "debit_orders": 19,
     "enrolment_incentive": 0,
     "cash_collected": 0.0,
     "cash_incentive": 0,
@@ -69,7 +69,7 @@
     "total": 0,
     "next_level_at": 25,
     "next_level_amount": 400,
-    "to_next_level": 23
+    "to_next_level": 6
    }
   },
   {
@@ -99,13 +99,13 @@
    "college": "Matric College",
    "aug_per_day": 4.15,
    "today": 0,
-   "yesterday": 6,
-   "week": 6,
+   "yesterday": 0,
+   "week": 0,
    "month": 55,
    "best_day": 10,
    "prev_best": 10,
    "incentive": {
-    "debit_orders": 6,
+    "debit_orders": 0,
     "enrolment_incentive": 0,
     "cash_collected": 0.0,
     "cash_incentive": 0,
@@ -113,21 +113,21 @@
     "total": 0,
     "next_level_at": 25,
     "next_level_amount": 400,
-    "to_next_level": 19
+    "to_next_level": 25
    }
   },
   {
    "name": "Leigh",
    "college": "Skills Academy",
    "aug_per_day": 1.65,
-   "today": 1,
+   "today": 0,
    "yesterday": 1,
-   "week": 2,
+   "week": 0,
    "month": 15,
    "best_day": 4,
    "prev_best": 4,
    "incentive": {
-    "debit_orders": 1,
+    "debit_orders": 0,
     "enrolment_incentive": 0,
     "cash_collected": 0.0,
     "cash_incentive": 0,
@@ -135,21 +135,21 @@
     "total": 0,
     "next_level_at": 25,
     "next_level_amount": 400,
-    "to_next_level": 24
+    "to_next_level": 25
    }
   },
   {
    "name": "Prince",
    "college": "Skills Academy",
    "aug_per_day": 3.9,
-   "today": 2,
-   "yesterday": 0,
-   "week": 2,
+   "today": 0,
+   "yesterday": 2,
+   "week": 0,
    "month": 28,
    "best_day": 10,
    "prev_best": 10,
    "incentive": {
-    "debit_orders": 2,
+    "debit_orders": 0,
     "enrolment_incentive": 0,
     "cash_collected": 0.0,
     "cash_incentive": 0,
@@ -157,7 +157,7 @@
     "total": 0,
     "next_level_at": 25,
     "next_level_amount": 400,
-    "to_next_level": 23
+    "to_next_level": 25
    }
   },
   {
@@ -186,14 +186,14 @@
    "name": "Liza",
    "college": "Skills Academy",
    "aug_per_day": 6.5,
-   "today": 5,
+   "today": 12,
    "yesterday": 5,
-   "week": 10,
-   "month": 77,
+   "week": 12,
+   "month": 89,
    "best_day": 14,
    "prev_best": 14,
    "incentive": {
-    "debit_orders": 10,
+    "debit_orders": 12,
     "enrolment_incentive": 0,
     "cash_collected": 0.0,
     "cash_incentive": 0,
@@ -201,19 +201,41 @@
     "total": 0,
     "next_level_at": 25,
     "next_level_amount": 400,
-    "to_next_level": 15
+    "to_next_level": 13
    }
   },
   {
    "name": "Christinah",
    "college": "Bellview Inst.",
    "aug_per_day": 4.5,
-   "today": 0,
-   "yesterday": 3,
-   "week": 3,
-   "month": 36,
+   "today": 1,
+   "yesterday": 0,
+   "week": 1,
+   "month": 37,
    "best_day": 8,
    "prev_best": 8,
+   "incentive": {
+    "debit_orders": 1,
+    "enrolment_incentive": 0,
+    "cash_collected": 0.0,
+    "cash_incentive": 0,
+    "paid": false,
+    "total": 0,
+    "next_level_at": 25,
+    "next_level_amount": 400,
+    "to_next_level": 24
+   }
+  },
+  {
+   "name": "Tanya",
+   "college": "Bellview Inst.",
+   "aug_per_day": 6.1,
+   "today": 3,
+   "yesterday": 0,
+   "week": 3,
+   "month": 29,
+   "best_day": 15,
+   "prev_best": 15,
    "incentive": {
     "debit_orders": 3,
     "enrolment_incentive": 0,
@@ -227,39 +249,17 @@
    }
   },
   {
-   "name": "Tanya",
-   "college": "Bellview Inst.",
-   "aug_per_day": 6.1,
-   "today": 0,
-   "yesterday": 2,
-   "week": 2,
-   "month": 26,
-   "best_day": 15,
-   "prev_best": 15,
-   "incentive": {
-    "debit_orders": 2,
-    "enrolment_incentive": 0,
-    "cash_collected": 0.0,
-    "cash_incentive": 0,
-    "paid": false,
-    "total": 0,
-    "next_level_at": 25,
-    "next_level_amount": 400,
-    "to_next_level": 23
-   }
-  },
-  {
    "name": "Kenneth",
    "college": "Skills Academy",
    "aug_per_day": 8.35,
-   "today": 5,
-   "yesterday": 7,
-   "week": 12,
+   "today": 0,
+   "yesterday": 5,
+   "week": 0,
    "month": 87,
    "best_day": 13,
    "prev_best": 13,
    "incentive": {
-    "debit_orders": 11,
+    "debit_orders": 0,
     "enrolment_incentive": 0,
     "cash_collected": 0.0,
     "cash_incentive": 0,
@@ -267,17 +267,17 @@
     "total": 0,
     "next_level_at": 25,
     "next_level_amount": 400,
-    "to_next_level": 14
+    "to_next_level": 25
    }
   },
   {
    "name": "Mpho",
    "college": "Bellview Inst.",
    "aug_per_day": 4.45,
-   "today": 0,
-   "yesterday": 1,
+   "today": 1,
+   "yesterday": 0,
    "week": 1,
-   "month": 18,
+   "month": 19,
    "best_day": 10,
    "prev_best": 10,
    "incentive": {
@@ -297,35 +297,35 @@
    "college": "Skills Academy",
    "aug_per_day": 2.8,
    "today": 0,
-   "yesterday": 1,
-   "week": 1,
+   "yesterday": 0,
+   "week": 0,
    "month": 21,
    "best_day": 7,
    "prev_best": 7,
    "incentive": {
-    "debit_orders": 1,
+    "debit_orders": 0,
     "enrolment_incentive": 0,
-    "cash_collected": 10000.0,
-    "cash_incentive": 300,
+    "cash_collected": 0.0,
+    "cash_incentive": 0,
     "paid": false,
-    "total": 300,
+    "total": 0,
     "next_level_at": 25,
     "next_level_amount": 400,
-    "to_next_level": 24
+    "to_next_level": 25
    }
   },
   {
    "name": "Pheletso",
    "college": "Skills Academy",
    "aug_per_day": 4.95,
-   "today": 5,
+   "today": 0,
    "yesterday": 5,
-   "week": 10,
+   "week": 0,
    "month": 48,
    "best_day": 9,
    "prev_best": 9,
    "incentive": {
-    "debit_orders": 10,
+    "debit_orders": 0,
     "enrolment_incentive": 0,
     "cash_collected": 0.0,
     "cash_incentive": 0,
@@ -333,21 +333,21 @@
     "total": 0,
     "next_level_at": 25,
     "next_level_amount": 400,
-    "to_next_level": 15
+    "to_next_level": 25
    }
   },
   {
    "name": "Keeletse",
    "college": "Bellview Inst.",
    "aug_per_day": 3.45,
-   "today": 1,
-   "yesterday": 0,
-   "week": 1,
+   "today": 0,
+   "yesterday": 1,
+   "week": 0,
    "month": 3,
    "best_day": 5,
    "prev_best": 5,
    "incentive": {
-    "debit_orders": 1,
+    "debit_orders": 0,
     "enrolment_incentive": 0,
     "cash_collected": 0.0,
     "cash_incentive": 0,
@@ -355,21 +355,21 @@
     "total": 0,
     "next_level_at": 25,
     "next_level_amount": 400,
-    "to_next_level": 24
+    "to_next_level": 25
    }
   },
   {
    "name": "Clarence",
    "college": "Skills Academy",
    "aug_per_day": 8.15,
-   "today": 4,
-   "yesterday": 1,
-   "week": 5,
-   "month": 31,
+   "today": 3,
+   "yesterday": 4,
+   "week": 3,
+   "month": 34,
    "best_day": 15,
    "prev_best": 15,
    "incentive": {
-    "debit_orders": 5,
+    "debit_orders": 3,
     "enrolment_incentive": 0,
     "cash_collected": 0.0,
     "cash_incentive": 0,
@@ -377,7 +377,7 @@
     "total": 0,
     "next_level_at": 25,
     "next_level_amount": 400,
-    "to_next_level": 20
+    "to_next_level": 22
    }
   },
   {
@@ -406,14 +406,14 @@
    "name": "Clauday",
    "college": "Matric College",
    "aug_per_day": 6.2,
-   "today": 6,
-   "yesterday": 5,
-   "week": 11,
+   "today": 0,
+   "yesterday": 6,
+   "week": 0,
    "month": 43,
    "best_day": 10,
    "prev_best": 10,
    "incentive": {
-    "debit_orders": 11,
+    "debit_orders": 0,
     "enrolment_incentive": 0,
     "cash_collected": 0.0,
     "cash_incentive": 0,
@@ -421,21 +421,21 @@
     "total": 0,
     "next_level_at": 25,
     "next_level_amount": 400,
-    "to_next_level": 14
+    "to_next_level": 25
    }
   },
   {
    "name": "Palesa",
    "college": "Matric College",
    "aug_per_day": 5.3,
-   "today": 5,
-   "yesterday": 7,
-   "week": 12,
+   "today": 0,
+   "yesterday": 5,
+   "week": 0,
    "month": 58,
    "best_day": 10,
    "prev_best": 10,
    "incentive": {
-    "debit_orders": 12,
+    "debit_orders": 0,
     "enrolment_incentive": 0,
     "cash_collected": 0.0,
     "cash_incentive": 0,
@@ -443,7 +443,7 @@
     "total": 0,
     "next_level_at": 25,
     "next_level_amount": 400,
-    "to_next_level": 13
+    "to_next_level": 25
    }
   },
   {
@@ -473,8 +473,8 @@
    "college": "Skills Academy",
    "aug_per_day": 2.4,
    "today": 0,
-   "yesterday": 1,
-   "week": 1,
+   "yesterday": 0,
+   "week": 0,
    "month": 8,
    "best_day": 4,
    "prev_best": 4,
@@ -494,36 +494,14 @@
    "name": "Nompumelelo",
    "college": "Bellview Inst.",
    "aug_per_day": 5.2,
-   "today": 1,
-   "yesterday": 0,
-   "week": 1,
+   "today": 0,
+   "yesterday": 1,
+   "week": 0,
    "month": 65,
    "best_day": 12,
    "prev_best": 12,
    "incentive": {
-    "debit_orders": 1,
-    "enrolment_incentive": 0,
-    "cash_collected": 5800.0,
-    "cash_incentive": 150,
-    "paid": false,
-    "total": 150,
-    "next_level_at": 25,
-    "next_level_amount": 400,
-    "to_next_level": 24
-   }
-  },
-  {
-   "name": "Grace",
-   "college": "Skills Academy",
-   "aug_per_day": 6.05,
-   "today": 7,
-   "yesterday": 5,
-   "week": 12,
-   "month": 90,
-   "best_day": 12,
-   "prev_best": 12,
-   "incentive": {
-    "debit_orders": 12,
+    "debit_orders": 0,
     "enrolment_incentive": 0,
     "cash_collected": 0.0,
     "cash_incentive": 0,
@@ -531,29 +509,51 @@
     "total": 0,
     "next_level_at": 25,
     "next_level_amount": 400,
-    "to_next_level": 13
+    "to_next_level": 25
+   }
+  },
+  {
+   "name": "Grace",
+   "college": "Skills Academy",
+   "aug_per_day": 6.05,
+   "today": 0,
+   "yesterday": 7,
+   "week": 0,
+   "month": 90,
+   "best_day": 12,
+   "prev_best": 12,
+   "incentive": {
+    "debit_orders": 0,
+    "enrolment_incentive": 0,
+    "cash_collected": 0.0,
+    "cash_incentive": 0,
+    "paid": false,
+    "total": 0,
+    "next_level_at": 25,
+    "next_level_amount": 400,
+    "to_next_level": 25
    }
   },
   {
    "name": "Vinolia",
    "college": "Skills Academy",
    "aug_per_day": 5.05,
-   "today": 1,
-   "yesterday": 0,
-   "week": 1,
+   "today": 0,
+   "yesterday": 1,
+   "week": 0,
    "month": 30,
    "best_day": 13,
    "prev_best": 13,
    "incentive": {
-    "debit_orders": 1,
+    "debit_orders": 0,
     "enrolment_incentive": 0,
-    "cash_collected": 2232.0,
-    "cash_incentive": 50,
+    "cash_collected": 0.0,
+    "cash_incentive": 0,
     "paid": false,
-    "total": 50,
+    "total": 0,
     "next_level_at": 25,
     "next_level_amount": 400,
-    "to_next_level": 24
+    "to_next_level": 25
    }
   },
   {
@@ -582,14 +582,14 @@
    "name": "Lindiwe",
    "college": "Matric College",
    "aug_per_day": 8.15,
-   "today": 5,
-   "yesterday": 7,
-   "week": 12,
+   "today": 0,
+   "yesterday": 5,
+   "week": 0,
    "month": 68,
    "best_day": 13,
    "prev_best": 13,
    "incentive": {
-    "debit_orders": 12,
+    "debit_orders": 0,
     "enrolment_incentive": 0,
     "cash_collected": 0.0,
     "cash_incentive": 0,
@@ -597,21 +597,21 @@
     "total": 0,
     "next_level_at": 25,
     "next_level_amount": 400,
-    "to_next_level": 13
+    "to_next_level": 25
    }
   },
   {
    "name": "Eno",
    "college": "Bellview Inst.",
    "aug_per_day": 3.65,
-   "today": 1,
-   "yesterday": 7,
-   "week": 8,
+   "today": 0,
+   "yesterday": 1,
+   "week": 0,
    "month": 26,
    "best_day": 8,
    "prev_best": 8,
    "incentive": {
-    "debit_orders": 8,
+    "debit_orders": 0,
     "enrolment_incentive": 0,
     "cash_collected": 0.0,
     "cash_incentive": 0,
@@ -619,43 +619,21 @@
     "total": 0,
     "next_level_at": 25,
     "next_level_amount": 400,
-    "to_next_level": 17
+    "to_next_level": 25
    }
   },
   {
    "name": "Hulda",
    "college": "Matric College",
    "aug_per_day": 2.95,
-   "today": 4,
-   "yesterday": 3,
-   "week": 7,
+   "today": 0,
+   "yesterday": 4,
+   "week": 0,
    "month": 36,
    "best_day": 7,
    "prev_best": 7,
    "incentive": {
-    "debit_orders": 5,
-    "enrolment_incentive": 0,
-    "cash_collected": 3476.0,
-    "cash_incentive": 100,
-    "paid": false,
-    "total": 100,
-    "next_level_at": 25,
-    "next_level_amount": 400,
-    "to_next_level": 20
-   }
-  },
-  {
-   "name": "Ntase",
-   "college": "Skills Academy",
-   "aug_per_day": 8.2,
-   "today": 10,
-   "yesterday": 7,
-   "week": 17,
-   "month": 113,
-   "best_day": 16,
-   "prev_best": 16,
-   "incentive": {
-    "debit_orders": 17,
+    "debit_orders": 0,
     "enrolment_incentive": 0,
     "cash_collected": 0.0,
     "cash_incentive": 0,
@@ -663,7 +641,29 @@
     "total": 0,
     "next_level_at": 25,
     "next_level_amount": 400,
-    "to_next_level": 8
+    "to_next_level": 25
+   }
+  },
+  {
+   "name": "Ntase",
+   "college": "Skills Academy",
+   "aug_per_day": 8.2,
+   "today": 0,
+   "yesterday": 10,
+   "week": 0,
+   "month": 113,
+   "best_day": 16,
+   "prev_best": 16,
+   "incentive": {
+    "debit_orders": 0,
+    "enrolment_incentive": 0,
+    "cash_collected": 0.0,
+    "cash_incentive": 0,
+    "paid": false,
+    "total": 0,
+    "next_level_at": 25,
+    "next_level_amount": 400,
+    "to_next_level": 25
    }
   },
   {
@@ -714,14 +714,14 @@
    "name": "Christa",
    "college": "Skills Academy",
    "aug_per_day": 3.45,
-   "today": 5,
-   "yesterday": 7,
-   "week": 12,
-   "month": 47,
-   "best_day": 10,
+   "today": 13,
+   "yesterday": 5,
+   "week": 13,
+   "month": 60,
+   "best_day": 13,
    "prev_best": 10,
    "incentive": {
-    "debit_orders": 11,
+    "debit_orders": 12,
     "enrolment_incentive": 0,
     "cash_collected": 0.0,
     "cash_incentive": 0,
@@ -729,7 +729,7 @@
     "total": 0,
     "next_level_at": 25,
     "next_level_amount": 400,
-    "to_next_level": 14
+    "to_next_level": 13
    }
   },
   {
@@ -757,7 +757,7 @@
  ],
  "incentives_all": {
   "andre": {
-   "debit_orders": 2,
+   "debit_orders": 19,
    "enrolment_incentive": 0,
    "cash_collected": 0.0,
    "cash_incentive": 0,
@@ -765,10 +765,10 @@
    "total": 0,
    "next_level_at": 25,
    "next_level_amount": 400,
-   "to_next_level": 23
+   "to_next_level": 6
   },
   "christa": {
-   "debit_orders": 11,
+   "debit_orders": 12,
    "enrolment_incentive": 0,
    "cash_collected": 0.0,
    "cash_incentive": 0,
@@ -776,7 +776,7 @@
    "total": 0,
    "next_level_at": 25,
    "next_level_amount": 400,
-   "to_next_level": 14
+   "to_next_level": 13
   },
   "christab": {
    "debit_orders": 0,
@@ -790,6 +790,17 @@
    "to_next_level": 25
   },
   "christinah": {
+   "debit_orders": 1,
+   "enrolment_incentive": 0,
+   "cash_collected": 0.0,
+   "cash_incentive": 0,
+   "paid": false,
+   "total": 0,
+   "next_level_at": 25,
+   "next_level_amount": 400,
+   "to_next_level": 24
+  },
+  "clarence": {
    "debit_orders": 3,
    "enrolment_incentive": 0,
    "cash_collected": 0.0,
@@ -800,19 +811,8 @@
    "next_level_amount": 400,
    "to_next_level": 22
   },
-  "clarence": {
-   "debit_orders": 5,
-   "enrolment_incentive": 0,
-   "cash_collected": 0.0,
-   "cash_incentive": 0,
-   "paid": false,
-   "total": 0,
-   "next_level_at": 25,
-   "next_level_amount": 400,
-   "to_next_level": 20
-  },
   "clauday": {
-   "debit_orders": 11,
+   "debit_orders": 0,
    "enrolment_incentive": 0,
    "cash_collected": 0.0,
    "cash_incentive": 0,
@@ -820,21 +820,21 @@
    "total": 0,
    "next_level_at": 25,
    "next_level_amount": 400,
-   "to_next_level": 14
+   "to_next_level": 25
   },
   "debbie": {
-   "debit_orders": 1,
+   "debit_orders": 0,
    "enrolment_incentive": 0,
-   "cash_collected": 10000.0,
-   "cash_incentive": 300,
+   "cash_collected": 0.0,
+   "cash_incentive": 0,
    "paid": false,
-   "total": 300,
+   "total": 0,
    "next_level_at": 25,
    "next_level_amount": 400,
-   "to_next_level": 24
+   "to_next_level": 25
   },
   "duduzile": {
-   "debit_orders": 5,
+   "debit_orders": 3,
    "enrolment_incentive": 0,
    "cash_collected": 0.0,
    "cash_incentive": 0,
@@ -842,10 +842,10 @@
    "total": 0,
    "next_level_at": 25,
    "next_level_amount": 400,
-   "to_next_level": 20
+   "to_next_level": 22
   },
   "eno": {
-   "debit_orders": 8,
+   "debit_orders": 0,
    "enrolment_incentive": 0,
    "cash_collected": 0.0,
    "cash_incentive": 0,
@@ -853,7 +853,7 @@
    "total": 0,
    "next_level_at": 25,
    "next_level_amount": 400,
-   "to_next_level": 17
+   "to_next_level": 25
   },
   "fezekisiwe": {
    "debit_orders": 0,
@@ -878,7 +878,7 @@
    "to_next_level": 25
   },
   "grace": {
-   "debit_orders": 12,
+   "debit_orders": 0,
    "enrolment_incentive": 0,
    "cash_collected": 0.0,
    "cash_incentive": 0,
@@ -886,21 +886,32 @@
    "total": 0,
    "next_level_at": 25,
    "next_level_amount": 400,
-   "to_next_level": 13
+   "to_next_level": 25
+  },
+  "henry": {
+   "debit_orders": 2,
+   "enrolment_incentive": 0,
+   "cash_collected": 0.0,
+   "cash_incentive": 0,
+   "paid": false,
+   "total": 0,
+   "next_level_at": 25,
+   "next_level_amount": 400,
+   "to_next_level": 23
   },
   "hulda": {
-   "debit_orders": 5,
+   "debit_orders": 0,
    "enrolment_incentive": 0,
-   "cash_collected": 3476.0,
-   "cash_incentive": 100,
+   "cash_collected": 0.0,
+   "cash_incentive": 0,
    "paid": false,
-   "total": 100,
+   "total": 0,
    "next_level_at": 25,
    "next_level_amount": 400,
-   "to_next_level": 20
+   "to_next_level": 25
   },
   "keeletse": {
-   "debit_orders": 1,
+   "debit_orders": 0,
    "enrolment_incentive": 0,
    "cash_collected": 0.0,
    "cash_incentive": 0,
@@ -908,10 +919,10 @@
    "total": 0,
    "next_level_at": 25,
    "next_level_amount": 400,
-   "to_next_level": 24
+   "to_next_level": 25
   },
   "kenneth": {
-   "debit_orders": 11,
+   "debit_orders": 0,
    "enrolment_incentive": 0,
    "cash_collected": 0.0,
    "cash_incentive": 0,
@@ -919,10 +930,10 @@
    "total": 0,
    "next_level_at": 25,
    "next_level_amount": 400,
-   "to_next_level": 14
+   "to_next_level": 25
   },
   "leigh": {
-   "debit_orders": 1,
+   "debit_orders": 0,
    "enrolment_incentive": 0,
    "cash_collected": 0.0,
    "cash_incentive": 0,
@@ -930,7 +941,7 @@
    "total": 0,
    "next_level_at": 25,
    "next_level_amount": 400,
-   "to_next_level": 24
+   "to_next_level": 25
   },
   "leoto": {
    "debit_orders": 0,
@@ -944,7 +955,7 @@
    "to_next_level": 25
   },
   "lesego": {
-   "debit_orders": 5,
+   "debit_orders": 0,
    "enrolment_incentive": 0,
    "cash_collected": 0.0,
    "cash_incentive": 0,
@@ -952,9 +963,20 @@
    "total": 0,
    "next_level_at": 25,
    "next_level_amount": 400,
-   "to_next_level": 20
+   "to_next_level": 25
   },
   "lindiwe": {
+   "debit_orders": 0,
+   "enrolment_incentive": 0,
+   "cash_collected": 0.0,
+   "cash_incentive": 0,
+   "paid": false,
+   "total": 0,
+   "next_level_at": 25,
+   "next_level_amount": 400,
+   "to_next_level": 25
+  },
+  "liza": {
    "debit_orders": 12,
    "enrolment_incentive": 0,
    "cash_collected": 0.0,
@@ -964,17 +986,6 @@
    "next_level_at": 25,
    "next_level_amount": 400,
    "to_next_level": 13
-  },
-  "liza": {
-   "debit_orders": 10,
-   "enrolment_incentive": 0,
-   "cash_collected": 0.0,
-   "cash_incentive": 0,
-   "paid": false,
-   "total": 0,
-   "next_level_at": 25,
-   "next_level_amount": 400,
-   "to_next_level": 15
   },
   "mary": {
    "debit_orders": 0,
@@ -998,19 +1009,8 @@
    "next_level_amount": 400,
    "to_next_level": 24
   },
-  "nadia": {
-   "debit_orders": 1,
-   "enrolment_incentive": 0,
-   "cash_collected": 5859.0,
-   "cash_incentive": 150,
-   "paid": false,
-   "total": 150,
-   "next_level_at": 25,
-   "next_level_amount": 400,
-   "to_next_level": 24
-  },
   "natasha": {
-   "debit_orders": 6,
+   "debit_orders": 0,
    "enrolment_incentive": 0,
    "cash_collected": 0.0,
    "cash_incentive": 0,
@@ -1018,7 +1018,7 @@
    "total": 0,
    "next_level_at": 25,
    "next_level_amount": 400,
-   "to_next_level": 19
+   "to_next_level": 25
   },
   "nomfundo": {
    "debit_orders": 0,
@@ -1032,18 +1032,7 @@
    "to_next_level": 25
   },
   "nompumelelo": {
-   "debit_orders": 1,
-   "enrolment_incentive": 0,
-   "cash_collected": 5800.0,
-   "cash_incentive": 150,
-   "paid": false,
-   "total": 150,
-   "next_level_at": 25,
-   "next_level_amount": 400,
-   "to_next_level": 24
-  },
-  "ntase": {
-   "debit_orders": 17,
+   "debit_orders": 0,
    "enrolment_incentive": 0,
    "cash_collected": 0.0,
    "cash_incentive": 0,
@@ -1051,7 +1040,18 @@
    "total": 0,
    "next_level_at": 25,
    "next_level_amount": 400,
-   "to_next_level": 8
+   "to_next_level": 25
+  },
+  "ntase": {
+   "debit_orders": 0,
+   "enrolment_incentive": 0,
+   "cash_collected": 0.0,
+   "cash_incentive": 0,
+   "paid": false,
+   "total": 0,
+   "next_level_at": 25,
+   "next_level_amount": 400,
+   "to_next_level": 25
   },
   "nthabiseng": {
    "debit_orders": 0,
@@ -1065,7 +1065,7 @@
    "to_next_level": 25
   },
   "palesa": {
-   "debit_orders": 12,
+   "debit_orders": 0,
    "enrolment_incentive": 0,
    "cash_collected": 0.0,
    "cash_incentive": 0,
@@ -1073,10 +1073,10 @@
    "total": 0,
    "next_level_at": 25,
    "next_level_amount": 400,
-   "to_next_level": 13
+   "to_next_level": 25
   },
   "pheletso": {
-   "debit_orders": 10,
+   "debit_orders": 0,
    "enrolment_incentive": 0,
    "cash_collected": 0.0,
    "cash_incentive": 0,
@@ -1084,10 +1084,10 @@
    "total": 0,
    "next_level_at": 25,
    "next_level_amount": 400,
-   "to_next_level": 15
+   "to_next_level": 25
   },
   "prince": {
-   "debit_orders": 2,
+   "debit_orders": 0,
    "enrolment_incentive": 0,
    "cash_collected": 0.0,
    "cash_incentive": 0,
@@ -1095,7 +1095,7 @@
    "total": 0,
    "next_level_at": 25,
    "next_level_amount": 400,
-   "to_next_level": 23
+   "to_next_level": 25
   },
   "priscilla": {
    "debit_orders": 0,
@@ -1108,19 +1108,8 @@
    "next_level_amount": 400,
    "to_next_level": 25
   },
-  "roxanne": {
-   "debit_orders": 0,
-   "enrolment_incentive": 0,
-   "cash_collected": 1000.0,
-   "cash_incentive": 50,
-   "paid": false,
-   "total": 50,
-   "next_level_at": 25,
-   "next_level_amount": 400,
-   "to_next_level": 25
-  },
   "tanya": {
-   "debit_orders": 2,
+   "debit_orders": 3,
    "enrolment_incentive": 0,
    "cash_collected": 0.0,
    "cash_incentive": 0,
@@ -1128,18 +1117,18 @@
    "total": 0,
    "next_level_at": 25,
    "next_level_amount": 400,
-   "to_next_level": 23
+   "to_next_level": 22
   },
   "vinolia": {
-   "debit_orders": 1,
+   "debit_orders": 0,
    "enrolment_incentive": 0,
-   "cash_collected": 2232.0,
-   "cash_incentive": 50,
+   "cash_collected": 0.0,
+   "cash_incentive": 0,
    "paid": false,
-   "total": 50,
+   "total": 0,
    "next_level_at": 25,
    "next_level_amount": 400,
-   "to_next_level": 24
+   "to_next_level": 25
   },
   "willem": {
    "debit_orders": 0,
@@ -1155,46 +1144,45 @@
  },
  "colleges": {
   "Bellview Inst.": {
-   "now": 274,
-   "expected": 597.75,
+   "now": 282,
+   "expected": 637.6,
    "aug_per_day": 39.85,
-   "pct": 45.83856127143455
+   "pct": 44.22835633626098
   },
   "Skills Academy": {
-   "now": 665,
-   "expected": 1134.75,
+   "now": 713,
+   "expected": 1210.3999999999999,
    "aug_per_day": 75.64999999999999,
-   "pct": 58.603216567525884
+   "pct": 58.90614672835427
   },
   "Matric College": {
    "now": 260,
-   "expected": 612.75,
+   "expected": 653.6000000000001,
    "aug_per_day": 40.85000000000001,
-   "pct": 42.43166054671563
+   "pct": 39.77968176254589
   }
  },
  "periods": {
   "today": {
    "recorded_days": 1,
    "days": [
-    "2026-12-22"
+    "2026-12-31"
    ]
   },
   "yesterday": {
    "recorded_days": 1,
    "days": [
-    "2026-12-21"
-   ]
-  },
-  "week": {
-   "recorded_days": 2,
-   "days": [
-    "2026-12-21",
     "2026-12-22"
    ]
   },
+  "week": {
+   "recorded_days": 1,
+   "days": [
+    "2026-12-31"
+   ]
+  },
   "month": {
-   "recorded_days": 15,
+   "recorded_days": 16,
    "days": [
     "2026-12-01",
     "2026-12-02",
@@ -1210,7 +1198,8 @@
     "2026-12-17",
     "2026-12-18",
     "2026-12-21",
-    "2026-12-22"
+    "2026-12-22",
+    "2026-12-31"
    ]
   }
  }
